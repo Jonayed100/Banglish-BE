@@ -1,0 +1,6 @@
+{
+  "name": "hello-package",
+  "version": "0.1.0",
+  "main": "main.be",
+  "description": "Example local BE package"
+}
