@@ -1,0 +1,178 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "BE: Run this file",
+      "detail": "Run the open .be file",
+      "type": "process",
+      "command": "${workspaceFolder}/be",
+      "args": [
+        "run",
+        "${file}"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "group": "build",
+      "presentation": {
+        "reveal": "always",
+        "focus": true,
+        "panel": "shared",
+        "clear": true
+      },
+      "problemMatcher": {
+        "owner": "be",
+        "source": "BE",
+        "fileLocation": [
+          "relative",
+          "${fileDirname}"
+        ],
+        "pattern": {
+          "regexp": "^(Syntax error|Name error|Type error|Runtime error|Error) \\(line (\\d+)\\): (.*?)\\s+\\[(.+)\\]$",
+          "file": 4,
+          "line": 2,
+          "message": 3
+        },
+        "severity": "error"
+      }
+    },
+    {
+      "label": "BE: Step through this file",
+      "detail": "Run one line at a time and watch the variables",
+      "type": "process",
+      "command": "${workspaceFolder}/be",
+      "args": [
+        "step",
+        "${file}"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "group": "build",
+      "presentation": {
+        "reveal": "always",
+        "focus": true,
+        "panel": "shared",
+        "clear": true
+      },
+      "problemMatcher": {
+        "owner": "be",
+        "source": "BE",
+        "fileLocation": [
+          "relative",
+          "${fileDirname}"
+        ],
+        "pattern": {
+          "regexp": "^(Syntax error|Name error|Type error|Runtime error|Error) \\(line (\\d+)\\): (.*?)\\s+\\[(.+)\\]$",
+          "file": 4,
+          "line": 2,
+          "message": 3
+        },
+        "severity": "error"
+      }
+    },
+    {
+      "label": "BE: Check this lesson",
+      "detail": "Check the lesson whose exercise.be is open",
+      "type": "process",
+      "command": "${workspaceFolder}/be",
+      "args": [
+        "check",
+        "${fileDirname}"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "group": "build",
+      "presentation": {
+        "reveal": "always",
+        "focus": true,
+        "panel": "shared",
+        "clear": true
+      },
+      "problemMatcher": {
+        "owner": "be",
+        "source": "BE",
+        "fileLocation": [
+          "relative",
+          "${fileDirname}"
+        ],
+        "pattern": {
+          "regexp": "^(Syntax error|Name error|Type error|Runtime error|Error) \\(line (\\d+)\\): (.*?)\\s+\\[(.+)\\]$",
+          "file": 4,
+          "line": 2,
+          "message": 3
+        },
+        "severity": "error"
+      }
+    },
+    {
+      "label": "BE: Show lessons",
+      "detail": "List all lessons and your progress",
+      "type": "process",
+      "command": "${workspaceFolder}/be",
+      "args": [
+        "learn"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "group": "build",
+      "presentation": {
+        "reveal": "always",
+        "focus": true,
+        "panel": "shared",
+        "clear": true
+      },
+      "problemMatcher": {
+        "owner": "be",
+        "source": "BE",
+        "fileLocation": [
+          "relative",
+          "${fileDirname}"
+        ],
+        "pattern": {
+          "regexp": "^(Syntax error|Name error|Type error|Runtime error|Error) \\(line (\\d+)\\): (.*?)\\s+\\[(.+)\\]$",
+          "file": 4,
+          "line": 2,
+          "message": 3
+        },
+        "severity": "error"
+      }
+    },
+    {
+      "label": "BE: All words",
+      "detail": "Every BE word with its English meaning",
+      "type": "process",
+      "command": "${workspaceFolder}/be",
+      "args": [
+        "words"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "group": "build",
+      "presentation": {
+        "reveal": "always",
+        "focus": true,
+        "panel": "shared",
+        "clear": true
+      },
+      "problemMatcher": {
+        "owner": "be",
+        "source": "BE",
+        "fileLocation": [
+          "relative",
+          "${fileDirname}"
+        ],
+        "pattern": {
+          "regexp": "^(Syntax error|Name error|Type error|Runtime error|Error) \\(line (\\d+)\\): (.*?)\\s+\\[(.+)\\]$",
+          "file": 4,
+          "line": 2,
+          "message": 3
+        },
+        "severity": "error"
+      }
+    }
+  ]
+}

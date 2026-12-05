@@ -1,0 +1,6 @@
+Month 1: 500
+Month 2: 1000
+Month 3: 1500
+Month 4: 2000
+Saved 2000 in 4 months.
+First number divisible by 5 and 7: 35

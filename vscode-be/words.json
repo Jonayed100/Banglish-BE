@@ -1,0 +1,409 @@
+{
+ "keywords": {
+  "dhoro": {
+   "meaning": "make a new variable",
+   "example": "dhoro naam = \"Rahim\""
+  },
+  "dekhao": {
+   "meaning": "show something on the screen",
+   "example": "dekhao \"Hello\""
+  },
+  "jodi": {
+   "meaning": "if (make a decision)",
+   "example": "jodi boyosh >= 18 { ... }"
+  },
+  "tahole": {
+   "meaning": "then (optional, after jodi)",
+   "example": "jodi x > 5 tahole { ... }"
+  },
+  "nahole": {
+   "meaning": "otherwise / else",
+   "example": "} nahole { ... }"
+  },
+  "jotokkhon": {
+   "meaning": "repeat while something is true",
+   "example": "jotokkhon x < 10 { ... }"
+  },
+  "ghuro": {
+   "meaning": "loop (repeat)",
+   "example": "ghuro 3 bar { ... }"
+  },
+  "bar": {
+   "meaning": "times (used with ghuro)",
+   "example": "ghuro 3 bar { ... }"
+  },
+  "theke": {
+   "meaning": "from",
+   "example": "ghuro i = 1 theke 10 { ... }"
+  },
+  "porjonto": {
+   "meaning": "up to (optional, after theke)",
+   "example": "ghuro i = 1 theke 10 porjonto { ... }"
+  },
+  "dhap": {
+   "meaning": "step size of a loop",
+   "example": "ghuro i = 0 theke 10 dhap 2 { ... }"
+  },
+  "protiti": {
+   "meaning": "for each item",
+   "example": "protiti fol fruits theke { ... }"
+  },
+  "thamo": {
+   "meaning": "stop the loop now",
+   "example": "thamo"
+  },
+  "agao": {
+   "meaning": "skip to the next round",
+   "example": "agao"
+  },
+  "kaj": {
+   "meaning": "make a function",
+   "example": "kaj jog(a, b) { ferot a + b }"
+  },
+  "ferot": {
+   "meaning": "give a value back",
+   "example": "ferot a + b"
+  },
+  "shreni": {
+   "meaning": "make a class",
+   "example": "shreni Manush { ... }"
+  },
+  "ei": {
+   "meaning": "this object (inside a class)",
+   "example": "ei.naam = naam"
+  },
+  "upor": {
+   "meaning": "the parent class",
+   "example": "upor.shuru(naam)"
+  },
+  "anao": {
+   "meaning": "use another .be file",
+   "example": "anao \"helper.be\""
+  },
+  "chesta": {
+   "meaning": "try something that may fail",
+   "example": "chesta { ... } nahole bhul { ... }"
+  },
+  "chhuro": {
+   "meaning": "raise your own error",
+   "example": "chhuro \"Not allowed\""
+  },
+  "sotti": {
+   "meaning": "true / yes",
+   "example": "dhoro pass = sotti"
+  },
+  "mittha": {
+   "meaning": "false / no",
+   "example": "dhoro pass = mittha"
+  },
+  "kichuna": {
+   "meaning": "nothing / empty value",
+   "example": "dhoro result = kichuna"
+  },
+  "ebong": {
+   "meaning": "and",
+   "example": "jodi x > 0 ebong x < 10 { ... }"
+  },
+  "othoba": {
+   "meaning": "or",
+   "example": "jodi din == \"Shuk\" othoba din == \"Shoni\" { ... }"
+  },
+  "na": {
+   "meaning": "not",
+   "example": "jodi na pass { ... }"
+  },
+  "moddhe": {
+   "meaning": "is inside",
+   "example": "jodi \"aam\" moddhe fruits { ... }"
+  }
+ },
+ "builtins": {
+  "lomba": {
+   "english": "len",
+   "example": "lomba(x)",
+   "meaning": "how many items / letters"
+  },
+  "jiggesh": {
+   "english": "input",
+   "example": "jiggesh(\"Question? \")",
+   "meaning": "ask the user to type something"
+  },
+  "shonkha": {
+   "english": "number",
+   "example": "shonkha(\"42\")",
+   "meaning": "turn text into a number"
+  },
+  "lekha": {
+   "english": "text",
+   "example": "lekha(42)",
+   "meaning": "turn anything into text"
+  },
+  "dhoron": {
+   "english": "type",
+   "example": "dhoron(x)",
+   "meaning": "what kind of value x is"
+  },
+  "ache": {
+   "english": "contains",
+   "example": "ache(fruits, \"aam\")",
+   "meaning": "sotti if the item is inside"
+  },
+  "shomoy": {
+   "english": "now",
+   "example": "shomoy()",
+   "meaning": "today's date and time as text"
+  },
+  "jukto": {
+   "english": "append",
+   "example": "jukto(fruits, \"kola\")",
+   "meaning": "add an item to the end of a list"
+  },
+  "bad_dao": {
+   "english": "pop/remove",
+   "example": "bad_dao(fruits)",
+   "meaning": "remove an item (last one, or at a position)"
+  },
+  "jogfol": {
+   "english": "sum",
+   "example": "jogfol([1, 2, 3])",
+   "meaning": "add all numbers in a list"
+  },
+  "shajao": {
+   "english": "sort",
+   "example": "shajao(numbers)",
+   "meaning": "a sorted copy (add sotti for big-to-small)"
+  },
+  "ulta": {
+   "english": "reverse",
+   "example": "ulta(x)",
+   "meaning": "a reversed copy of a list or text"
+  },
+  "bhag": {
+   "english": "split",
+   "example": "bhag(\"a,b\", \",\")",
+   "meaning": "cut text into a list"
+  },
+  "jora": {
+   "english": "join",
+   "example": "jora(list, \", \")",
+   "meaning": "join a list into one text"
+  },
+  "bodlao": {
+   "english": "replace",
+   "example": "bodlao(text, \"a\", \"b\")",
+   "meaning": "replace part of a text"
+  },
+  "boro_hater": {
+   "english": "upper",
+   "example": "boro_hater(\"hi\")",
+   "meaning": "CAPITAL LETTERS"
+  },
+  "choto_hater": {
+   "english": "lower",
+   "example": "choto_hater(\"HI\")",
+   "meaning": "small letters"
+  },
+  "parishkar": {
+   "english": "strip",
+   "example": "parishkar(\"  hi  \")",
+   "meaning": "remove spaces at both ends"
+  },
+  "kothay": {
+   "english": "find",
+   "example": "kothay(fruits, \"aam\")",
+   "meaning": "position of an item (-1 if not found)"
+  },
+  "elomelo": {
+   "english": "random",
+   "example": "elomelo(1, 6)",
+   "meaning": "a random whole number between two numbers"
+  },
+  "gol": {
+   "english": "round",
+   "example": "gol(3.567, 1)",
+   "meaning": "round a number"
+  },
+  "boro": {
+   "english": "max",
+   "example": "boro(3, 9, 2)",
+   "meaning": "the biggest value"
+  },
+  "choto": {
+   "english": "min",
+   "example": "choto(3, 9, 2)",
+   "meaning": "the smallest value"
+  },
+  "borgomul": {
+   "english": "sqrt",
+   "example": "borgomul(16)",
+   "meaning": "square root"
+  },
+  "poromman": {
+   "english": "abs",
+   "example": "poromman(-5)",
+   "meaning": "value without the minus sign"
+  },
+  "chabi": {
+   "english": "keys",
+   "example": "chabi(info)",
+   "meaning": "list of keys of a dictionary"
+  },
+  "man": {
+   "english": "values",
+   "example": "man(info)",
+   "meaning": "list of values of a dictionary"
+  },
+  "json_banao": {
+   "english": "to JSON",
+   "example": "json_banao(data)",
+   "meaning": "turn a value into JSON text"
+  },
+  "json_porho": {
+   "english": "from JSON",
+   "example": "json_porho(text)",
+   "meaning": "read JSON text into a value"
+  },
+  "file_porho": {
+   "english": "read file",
+   "example": "file_porho(\"a.txt\")",
+   "meaning": "read a whole file as text"
+  },
+  "file_lekho": {
+   "english": "write file",
+   "example": "file_lekho(\"a.txt\", \"hi\")",
+   "meaning": "write text into a file (replaces it)"
+  },
+  "file_jog": {
+   "english": "append file",
+   "example": "file_jog(\"a.txt\", \"hi\")",
+   "meaning": "add text at the end of a file"
+  },
+  "file_ache": {
+   "english": "file exists",
+   "example": "file_ache(\"a.txt\")",
+   "meaning": "sotti if the file exists"
+  },
+  "ghumao": {
+   "english": "sleep",
+   "example": "ghumao(1)",
+   "meaning": "wait some seconds"
+  },
+  "python": {
+   "english": "python import",
+   "example": "python(\"math\")",
+   "meaning": "use a Python library"
+  },
+  "website": {
+   "english": "web server",
+   "example": "dhoro site = website()",
+   "meaning": "make a website (see be words pata)"
+  },
+  "uttor": {
+   "english": "response",
+   "example": "uttor(\"Not found\", 404)",
+   "meaning": "a page answer with a status number"
+  },
+  "janala": {
+   "english": "window",
+   "example": "janala(\"My app\", 400, 300)",
+   "meaning": "open a desktop window"
+  }
+ },
+ "methods": {
+  "pata": {
+   "owner": "site",
+   "example": "site.pata(\"/\", kaj (r) { ferot \"Hi\" })",
+   "meaning": "add a page; the kaj gets the request r"
+  },
+  "fileguli": {
+   "owner": "site",
+   "example": "site.fileguli(\"/static\", \"public\")",
+   "meaning": "serve the files of a folder"
+  },
+  "chalao": {
+   "owner": "site",
+   "example": "site.chalao(8000)",
+   "meaning": "start the website at http://localhost:8000"
+  },
+  "prosno": {
+   "owner": "request",
+   "example": "r.prosno[\"q\"]",
+   "meaning": "query values: /search?q=aam"
+  },
+  "ghor": {
+   "owner": "request / window",
+   "example": "r.ghor[\"naam\"]   or   w.ghor(\"\")",
+   "meaning": "form values sent with POST / a text box in a window"
+  },
+  "ongsho": {
+   "owner": "request",
+   "example": "r.ongsho[\"naam\"]",
+   "meaning": "parts of the path: \"/user/:naam\""
+  },
+  "poddhoti": {
+   "owner": "request",
+   "example": "r.poddhoti",
+   "meaning": "\"GET\" or \"POST\""
+  },
+  "lekha": {
+   "owner": "window",
+   "example": "w.lekha(\"Hello\")",
+   "meaning": "add a text label (lekha(x) alone turns x into text)"
+  },
+  "botam": {
+   "owner": "window",
+   "example": "w.botam(\"OK\", kaj () { ... })",
+   "meaning": "add a button that runs a kaj"
+  },
+  "sari": {
+   "owner": "window",
+   "example": "dhoro s = w.sari()",
+   "meaning": "a row: things added to it go side by side"
+  },
+  "pechon": {
+   "owner": "window / widget",
+   "example": "w.pechon(\"#16201b\")",
+   "meaning": "background color"
+  },
+  "chabi_chap": {
+   "owner": "window",
+   "example": "w.chabi_chap(kaj (chabi_ti) { ... })",
+   "meaning": "run a kaj when a key is pressed"
+  },
+  "pore": {
+   "owner": "window",
+   "example": "w.pore(2, kaj () { ... })",
+   "meaning": "run a kaj after some seconds"
+  },
+  "bondho": {
+   "owner": "window",
+   "example": "w.bondho()",
+   "meaning": "close the window"
+  },
+  "bodlao": {
+   "owner": "widget",
+   "example": "x.bodlao(\"new text\")",
+   "meaning": "change the text of a label, button or box"
+  },
+  "man": {
+   "owner": "widget",
+   "example": "x.man()",
+   "meaning": "the text in a box (a number if it is a number)"
+  },
+  "rong": {
+   "owner": "widget",
+   "example": "x.rong(\"red\")",
+   "meaning": "text color"
+  },
+  "akar": {
+   "owner": "widget",
+   "example": "x.akar(24)",
+   "meaning": "text size"
+  },
+  "dane": {
+   "owner": "widget",
+   "example": "x.dane()",
+   "meaning": "move it to the right side"
+  }
+ }
+}

@@ -1,0 +1,16 @@
+{
+  "files.associations": {
+    "*.be": "be"
+  },
+  "[be]": {
+    "editor.tabSize": 4,
+    "editor.insertSpaces": true,
+    "editor.wordBasedSuggestions": "off"
+  },
+  "files.exclude": {
+    "**/__pycache__": true
+  },
+  "workbench.editorAssociations": {
+    "*.md": "vscode.markdown.preview.editor"
+  }
+}

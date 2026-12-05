@@ -1,0 +1,6 @@
+Naam: Rina
+Marks: 90
+naam = Rina
+roll = 7
+marks = 90
+school = NSU

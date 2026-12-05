@@ -1,24 +1,29 @@
-# BE Language for VS Code
+# BE for VS Code
 
-Syntax colors for `.be` files (BE, the Banglish programming language).
-Keywords, text, templates, numbers and comments are colored.
+Everything you need to write BE (`.be`) code in VS Code:
 
-## Install
+- **Colors** for BE words, text, numbers and comments
+- **Live errors**: a red line under mistakes while you type, with *Did you mean* and *Try* (the real BE parser checks your code)
+- **Hover help**: point at any BE word to see what it means and an example
+- **Completion**: BE words and built-ins as you type; methods after a `.`
+- **Snippets**: type `jodi`, `ghuro`, `protiti`, `kaj`, `shreni`, `chesta` and press Tab
+- **Run and Step buttons** at the top right of a `.be` file (or **Cmd+Enter** to run)
+- Comment a line with **Cmd+/**, auto-closing brackets and smart indenting
 
-1. In VS Code, open the Extensions panel (Ctrl+Shift+X, or Cmd+Shift+X on Mac).
-2. Click the `...` menu at the top of the panel and choose **Install from VSIX...**
-3. Pick `be-language-3.0.0.vsix` from this folder.
-4. Open any `.be` file. Keywords, text, numbers and comments now have colors.
+## Install (one time)
 
-## Rebuild after changes
+In VS Code: open the Command Palette (**Cmd+Shift+P**), run
+**Developer: Install Extension from Location...** and choose this `vscode-be`
+folder. Then reload the window (**Cmd+Shift+P → Developer: Reload Window**).
 
-The colors file is made from `be/keywords.py`. After you change keywords, run
-this from the project folder, then install the new `.vsix` again:
+If that command is missing in your VS Code, copy the folder instead, then restart VS Code:
 
 ```
-python tools/sync.py
+cp -R vscode-be ~/.vscode/extensions/jonayedhossain.be-language-4.0.0
 ```
 
-Ctrl+/ (Cmd+/ on Mac) turns a line into a `#` comment, and brackets close themselves.
+## Settings
 
-Created by Jonayed Hossain. MIT License.
+- `be.pythonPath` – the Python that runs BE (default `python3`)
+- `be.enginePath` – the folder that contains `be_lang` (found automatically inside the banglish-be folder)
+- `be.liveErrors` – turn live error checking on or off

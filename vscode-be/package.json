@@ -1,15 +1,16 @@
 {
   "name": "be-language",
-  "displayName": "BE Language",
-  "description": "Syntax colors for BE, the Banglish programming language",
-  "version": "3.1.0",
-  "publisher": "jonayed-hossain",
+  "displayName": "BE - Banglish Programming Language",
+  "description": "Colors, live error checking, hover help, completion and a Run button for BE (.be) files.",
+  "version": "4.0.0",
+  "publisher": "jonayedhossain",
   "license": "MIT",
   "engines": {
-    "vscode": "^1.70.0"
+    "vscode": "^1.60.0"
   },
   "categories": [
-    "Programming Languages"
+    "Programming Languages",
+    "Snippets"
   ],
   "contributes": {
     "languages": [
@@ -17,6 +18,7 @@
         "id": "be",
         "aliases": [
           "BE",
+          "Banglish",
           "be"
         ],
         "extensions": [
@@ -31,6 +33,78 @@
         "scopeName": "source.be",
         "path": "./syntaxes/be.tmLanguage.json"
       }
-    ]
-  }
+    ],
+    "snippets": [
+      {
+        "language": "be",
+        "path": "./snippets/be.json"
+      }
+    ],
+    "commands": [
+      {
+        "command": "be.run",
+        "title": "BE: Run this file",
+        "icon": "$(play)"
+      },
+      {
+        "command": "be.step",
+        "title": "BE: Step through this file",
+        "icon": "$(debug-step-over)"
+      },
+      {
+        "command": "be.studio",
+        "title": "BE: Open BE Studio"
+      },
+      {
+        "command": "be.learn",
+        "title": "BE: Show lessons"
+      }
+    ],
+    "menus": {
+      "editor/title": [
+        {
+          "command": "be.run",
+          "when": "resourceLangId == be",
+          "group": "navigation"
+        },
+        {
+          "command": "be.step",
+          "when": "resourceLangId == be",
+          "group": "navigation"
+        }
+      ]
+    },
+    "keybindings": [
+      {
+        "command": "be.run",
+        "key": "ctrl+enter",
+        "mac": "cmd+enter",
+        "when": "editorLangId == be"
+      }
+    ],
+    "configuration": {
+      "title": "BE",
+      "properties": {
+        "be.pythonPath": {
+          "type": "string",
+          "default": "python3",
+          "description": "The Python used to run BE."
+        },
+        "be.enginePath": {
+          "type": "string",
+          "default": "",
+          "description": "Folder that contains be_lang (leave empty to find it automatically)."
+        },
+        "be.liveErrors": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show BE errors while you type."
+        }
+      }
+    }
+  },
+  "main": "./extension.js",
+  "activationEvents": [
+    "onLanguage:be"
+  ]
 }

@@ -1,0 +1,120 @@
+{
+  "dhoro (new variable)": {
+    "prefix": "dhoro",
+    "body": [
+      "dhoro ${1:naam} = ${2:\"Rahim\"}"
+    ],
+    "description": "Make a new variable"
+  },
+  "dekhao (show)": {
+    "prefix": "dekhao",
+    "body": [
+      "dekhao ${1:\"Hello\"}"
+    ],
+    "description": "Show something on the screen"
+  },
+  "jodi (if)": {
+    "prefix": "jodi",
+    "body": [
+      "jodi ${1:x > 5} {",
+      "\t$0",
+      "}"
+    ],
+    "description": "Run code only if something is true"
+  },
+  "jodi nahole (if / else)": {
+    "prefix": "jodin",
+    "body": [
+      "jodi ${1:x > 5} {",
+      "\t$2",
+      "} nahole {",
+      "\t$0",
+      "}"
+    ],
+    "description": "if ... else ..."
+  },
+  "nahole jodi (else if)": {
+    "prefix": "naholejodi",
+    "body": [
+      "nahole jodi ${1:x > 5} {",
+      "\t$0",
+      "}"
+    ],
+    "description": "Another condition"
+  },
+  "ghuro bar (repeat)": {
+    "prefix": "ghurobar",
+    "body": [
+      "ghuro ${1:3} bar {",
+      "\t$0",
+      "}"
+    ],
+    "description": "Repeat a number of times"
+  },
+  "ghuro theke (count)": {
+    "prefix": "ghuro",
+    "body": [
+      "ghuro ${1:i} = ${2:1} theke ${3:10} {",
+      "\t$0",
+      "}"
+    ],
+    "description": "Count from one number to another"
+  },
+  "protiti (for each)": {
+    "prefix": "protiti",
+    "body": [
+      "protiti ${1:item} ${2:list} theke {",
+      "\t$0",
+      "}"
+    ],
+    "description": "Go through every item"
+  },
+  "jotokkhon (while)": {
+    "prefix": "jotokkhon",
+    "body": [
+      "jotokkhon ${1:x < 10} {",
+      "\t$0",
+      "}"
+    ],
+    "description": "Repeat while something is true"
+  },
+  "kaj (function)": {
+    "prefix": "kaj",
+    "body": [
+      "kaj ${1:naam}(${2:input}) {",
+      "\t${0:ferot input}",
+      "}"
+    ],
+    "description": "Make a function"
+  },
+  "shreni (class)": {
+    "prefix": "shreni",
+    "body": [
+      "shreni ${1:Manush} {",
+      "\tkaj shuru(${2:naam}) {",
+      "\t\tei.${2:naam} = ${2:naam}",
+      "\t}",
+      "\t$0",
+      "}"
+    ],
+    "description": "Make a class"
+  },
+  "chesta (try)": {
+    "prefix": "chesta",
+    "body": [
+      "chesta {",
+      "\t$1",
+      "} nahole bhul {",
+      "\tdekhao \"Problem: {bhul}\"",
+      "}"
+    ],
+    "description": "Try code that may fail"
+  },
+  "jiggesh (ask)": {
+    "prefix": "jiggesh",
+    "body": [
+      "dhoro ${1:uttor} = jiggesh(\"${2:Question? }\")"
+    ],
+    "description": "Ask the user to type something"
+  }
+}

@@ -1,0 +1,4 @@
+Total: 360
+After discount: 310
+Each person pays: 155
+Left over: 1

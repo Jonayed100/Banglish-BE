@@ -1,353 +1,250 @@
-# BE - the Banglish programming language
+# BE — the Banglish programming language
 
-**BE** is a programming language of its own, like Python or C, where you write code with Bangla words in English letters. "My name" is `amar_nam`, print is `dekhao`, if is `jodi`, a function is `kaj`. Everything BE shows back to you (output, error messages, websites, apps) is in English.
+**BE 4.0.0** — created by **Jonayed Hossain**.
 
-```
-dhoro amar_nam = "Shuvo"
-dekhao "My name is {amar_nam}"
+BE lets you write code with Bangla words typed in English letters.
+Everything BE prints to you (results, errors, help) is in simple English.
 
-shreni Manush {
-    kaj shuru(nam) {
-        ei.nam = nam
-    }
-    kaj parichoy() {
-        ferot "Hi, I am {ei.nam}."
-    }
+```be
+dhoro naam = jiggesh("What is your name? ")
+dekhao "Hello {naam}!"
+
+jodi lomba(naam) > 5 {
+    dekhao "What a long name!"
+} nahole {
+    dekhao "Nice and short."
 }
-
-dhoro rahim = Manush("Rahim")
-dekhao rahim.parichoy()
 ```
 
-Created by **Jonayed Hossain**, 2026.
+BE is a full ecosystem:
 
-> **Public preview:** BE is an evolving language implementation. Try it, learn its syntax, and report reproducible bugs. Do not use it to run code from untrusted sources or for security-critical production workloads.
+| Part | What it is | Start it |
+|---|---|---|
+| **BE Language** | the language, its engine, 38 built-in functions, apps and websites | `./be run file.be` |
+| **BE Studio** | a code editor for BE that opens in your browser | `./be studio` |
+| **BE Playground** | the online version anyone can use, ready for Render | `./be playground` |
+| **BE Package Hub** | a website to share BE libraries + the `be pkg` command | `./be hub` |
+| **BE for VS Code** | colors, live errors, hover help, Run button | `vscode-be/` |
+| **Lessons** | 14 lessons that check your answers | `./be learn` |
 
-## Start learning
+Nothing to install: BE only needs Python 3, which your Mac already has.
 
-1. Open `examples/01_hello.be` and read the short program.
-2. Install BE using the instructions below.
-3. Run `be run examples/01_hello.be`.
-4. Try the browser Playground in `playground/index.html`, or use the hosted Playground once the repository owner enables GitHub Pages.
+---
 
-## Engineering documentation
+## Start in 1 minute (Mac, VS Code)
 
-- [Changelog](CHANGELOG.md) — release history.
-- [Architecture](docs/ARCHITECTURE.md) — current implementation and target execution architecture.
-- [Language specification draft](docs/SPECIFICATION.md) — current language behavior and unresolved design decisions.
-- [Industry engineering roadmap](docs/INDUSTRY_ROADMAP.md) — staged plan for a mature language ecosystem.
-- [Quality baseline](docs/QUALITY_BASELINE.md) — test results and current quality gaps.
-- [Dynamic runtime](docs/DYNAMIC_RUNTIME.md) — dynamic typing and runtime inspection in BE 3.1.0.
-- [Public release checklist](docs/PUBLIC_RELEASE.md) — GitHub Pages, PyPI, and release setup.
-- [Security policy](SECURITY.md) — important guidance before running BE programs.
-- [Contributing](CONTRIBUTING.md) — how to report issues and contribute.
+1. Open this folder in VS Code (**File → Open Folder… → Projects → banglish-be**).
+   If a blue *Restricted Mode* bar shows, click **Manage → Trust**.
+2. Open the terminal: **Terminal → New Terminal**.
+3. Type:
 
-## What you can build
+   ```
+   ./be run examples/01_hello.be
+   ```
 
-- **Programs** that run in the terminal: `be run amar_program.be`
-- **Websites** with BE's own web server: pages, forms, JSON APIs, CSS folders
-- **Apps** with windows, text, buttons, input boxes, rows, colors and keyboard keys
-- **Interactive web pages**: write BE inside `<script type="text/be">` and control the page
-- **Programs that use supported Python or JavaScript libraries**, through the platform-specific bridges: `python("math")`, `js("Math")`. These bridges are not available in every runtime.
-
-Every word you type is Banglish: keywords, ready-made functions, website words, app words and web page words. Apps and websites run on a computer (`be run`: apps open as real windows, websites at http://localhost:8000) and in the BE Playground in a browser, where they show in a preview.
-
-A full example: `examples/app/calculator.be` is a complete calculator app in BE. Run it with `be run examples/app/calculator.be`, or pick "App: calculator" in the Playground.
-
-## Install
-
-BE requires **Python 3.11 or newer** for its computer interpreter.
-
-### Install from PyPI
-
-After the package has been published, install it with:
-
-```bash
-python -m pip install --upgrade be-lang
-be --version
-```
-
-### Run from a source checkout
-
-Download or clone this repository, open a terminal in the project folder, then run:
-
-```bash
-python -m pip install .
-be --version
-```
-
-For BE development and tests:
-
-```bash
-python -m pip install -e ".[dev]"
-python -m pytest -q
-```
-
-**Publication status:** PyPI and standalone installers are not automatically available just because this source repository is public. Check the Releases page and PyPI project page for actual published downloads. The browser Playground can be hosted separately as a static website.
-
-## Run
+Then try the editor made for BE:
 
 ```
-be run amar_program.be   # run a file
-be amar_program.be       # same thing
-be                       # interactive mode, type code line by line
-be --version
+./be studio
 ```
 
-If the `be` command is not found, use `python -m be amar_program.be` instead.
+Your browser opens **BE Studio**: files on the left, your code in the middle,
+a **Run** button, a **Step** button that shows every variable change, the
+lessons with a **Check lesson** button, and a **Words** panel with every BE
+word. Mistakes get a red line while you type. Stop it with Ctrl+C in the terminal.
 
-## Keywords
+---
 
-| Keyword | Meaning | Example |
-| --- | --- | --- |
-| `dhoro` | make a variable (optional) | `dhoro x = 5` or just `x = 5` |
-| `dekhao` | print | `dekhao "Hello", x` |
-| `jodi` / `tahole` / `nahole` | if / then (optional) / else | `jodi x > 5 tahole { ... } nahole { ... }` |
-| `jotokkhon` | while | `jotokkhon x < 10 { ... }` |
-| `ghuro ... theke` | count | `ghuro i = 1 theke 10 { ... }` |
-| `porjonto`, `dhap` | up to (optional), step | `ghuro i = 0 theke 10 porjonto dhap 2 { ... }` |
-| `ghuro ... bar` | repeat | `ghuro 5 bar { ... }` |
-| `protiti ... theke` | for each | `protiti f fol_guli theke { ... }` |
-| `thamo` / `agao` | break / continue | `thamo` |
-| `kaj` / `ferot` | function / return | `kaj jog(a, b = 1) { ferot a + b }` |
-| `shreni`, `ei`, `upor` | class, this, parent class | `shreni Chhatro theke Manush { ... }` |
-| `chesta ... nahole` | try / catch | `chesta { ... } nahole bhul { dekhao bhul }` |
-| `chhuro` | throw an error | `chhuro "Age can't be negative"` |
-| `anao` | use another file | `anao "hishab.be"` |
-| `sotti` / `mittha` / `kichuna` | true / false / null | `dhoro thik = sotti` |
-| `ebong` / `othoba` / `na` | and / or / not | `jodi x > 1 ebong na thik { ... }` |
-| `moddhe` | is inside | `jodi "a" moddhe ["a", "b"] { ... }` |
+## What makes BE easy to learn
 
-More: `"Total: {x + 1}"` puts values inside text, `kaj (x) { ferot x * 2 }` is a function without a name, `obhibadon(nam = "Shuvo")` passes an input by name, and a long line can continue on the next line when that line starts with `+`, `*`, `.` or `ebong`.
+| Feature | How to use it | Why it helps |
+|---|---|---|
+| **14 lessons with auto-checking** | `./be learn`, then `./be check 1` (or the Lessons tab in Studio) | One idea at a time; BE tells you if your answer is right and shows what is different if not. |
+| **Friendly errors** | just run your code | Every error shows the line, a `^` under the mistake, *Did you mean*, a *Try* example and a code. |
+| **Error lessons** | `./be explain E05` | A wrong and a right example for every error. |
+| **Watch code run** | `./be step file.be` or **Step** in Studio | Runs one line at a time and shows every variable that changes. |
+| **English → BE hints** | type `print` by mistake | BE says *Did you mean: dekhao*. Works for 130+ Python/JavaScript words. |
+| **Word dictionary** | `./be words`, `./be words print` | Every BE word with its English meaning and an example. |
+| **Try code instantly** | `./be` | Type a line, see the answer. |
+| **Starter files** | `./be new game` | Makes `game.be` with a working program to change. |
 
-If you type a word from English or Python, BE points you to the Banglish one: `print("hi")` says *Did you mean 'dekhao'?*, `len(x)` says *'lomba'*, `server()` says *'website'*.
+### Language rules that remove beginner traps
 
-## Ready-made functions
+- **Code in Banglish, results in English.** You write `sotti`, `mittha`, `kichuna`; BE shows `true`, `false`, `null`.
+- **One spelling per word, always small letters.** `Dekhao` gets a hint to write `dekhao`.
+- **`dhoro` the first time, never again.** A typo like `scroe = 5` is caught instead of making a new variable.
+- **Numbers from `jiggesh` are numbers.** If the user types `5`, you get 5, so `a + b` adds.
+- **`text + anything` joins.** `"Age: " + 20` works. `{ }` inside text also works: `"Age: {boyosh}"`.
+- **Exact division.** `7 / 2` is `3.5`, and `10 / 2` shows `5`.
+- **Loops include both ends.** `ghuro i = 1 theke 5` counts 1 to 5.
+- **Use a `kaj` before or after you write it.** Order does not matter.
+- **`jodi x = 5` is caught** with *use == to compare*. Python-style `:` blocks are caught too.
 
-| Function | What it does |
-| --- | --- |
-| `lomba(x)` | length of text, a list or a dictionary |
-| `jiggesh(prosno)` | ask the user, returns text |
-| `shonkha(x)` / `lekha(x)` | to a number / to text |
-| `dhoron(x)` | type: `number`, `text`, `list`, `dictionary`, ... |
-| `jukto(talika, x)` / `bad_dao(talika)` | add to the end / remove the last item |
-| `boro(...)` / `choto(...)` / `jogfol(talika)` | biggest / smallest / total |
-| `shajao(talika)` / `shajao(talika, kaj)` / `ulta(x)` | sorted copy / sorted by something / backwards |
-| `bhag(lekha, chinho)` / `jora(talika, chinho)` | split / join |
-| `bodlao(lekha, ager, notun)` | replace |
-| `boro_hater(t)` / `choto_hater(t)` / `parishkar(t)` | CAPITALS / small letters / trim spaces |
-| `kothay(x, jinish)` | position of an item, or -1 |
-| `chabi(dict)` / `man(dict)` | keys / values |
-| `gol(x)`, `borgomul(x)`, `poromman(x)`, `elomelo(a, b)` | round, square root, absolute value, random number |
-| `json_banao(x)` / `json_porho(lekha)` | to JSON text / from JSON text |
-| `shomoy()` | current time in seconds |
+---
 
-Everywhere (computer and browser): `website()` and `uttor(...)` for websites, `janala()` for apps.
+## Apps and websites
 
-On a computer only: `file_porho`, `file_lekho`, `file_jog`, `file_ache` for files, `web_theke(url)` to download, `ghumao(second)` to wait, and `python("name")` for Python libraries.
+**A desktop app** (`examples/11_counter_app.be`):
 
-In a web page only: `khojo("#id")`, `shob_khojo(".class")`, `banao("li")`, `pore(second, kaj)`, `notun(js("Date"))` and `js("name")` for JavaScript libraries.
-
-## A website in BE
-
-```
-dhoro amar_site = website()
-
-amar_site.pata("/", kaj (r) {
-    ferot "<h1>Hello from BE</h1><a href='/hello/Rahim'>Say hello</a>"
-})
-
-amar_site.pata("/hello/:nam", kaj (r) {
-    ferot "<p>Hello, {r.ongsho.nam}!</p>"
-})
-
-amar_site.pata("/api", kaj (r) {
-    ferot {"thik": sotti, "shonkha": [1, 2, 3]}     # dictionaries and lists are sent as JSON
-})
-
-amar_site.chalao(8000)                              # open http://localhost:8000
-```
-
-| Website words | What they do |
-| --- | --- |
-| `website()` | a website |
-| `site.pata("/page", kaj (r) { ... })` | a page (pata). Add `"POST"` for a page that a form sends to |
-| `site.fileguli("/static", "public")` | the CSS, JavaScript and other files in a folder |
-| `site.chalao(8000)` | start the website at http://localhost:8000 |
-| `site.porikkha("/page")` | test a page without a browser: gives `abostha` (status), `dhoron` (type) and `lekha` (the page) |
-| `uttor("Not found", 404)` | an answer with its own status code (and type) |
-| `r.ongsho.nam` | the `:nam` part of the address |
-| `r.ghor.nam` | what a visitor typed in a form's box called `nam` |
-| `r.prosno.x` | the `?x=...` part of the address |
-| `r.thikana`, `r.poddhoti`, `r.json`, `r.lekha`, `r.tottho` | the address, `"GET"` or `"POST"`, sent JSON, the sent text, the request's details |
-
-See `examples/website/` for a notes website with a form, a CSS folder and a JSON API.
-
-## An app in BE
-
-```
-dhoro amar_janala = janala("Counter", 360, 300)
-dhoro lekha_ti = amar_janala.lekha("Count: 0").akar(22)
+```be
+dhoro w = janala("Counter", 360, 220)
+dhoro lekha_ti = w.lekha("0")
 dhoro gona = 0
-
-dhoro sari = amar_janala.sari()              # a row: its buttons sit side by side
-sari.botam("Add 1", kaj () {
+w.botam("+1", kaj () {
     gona += 1
-    lekha_ti.bodlao("Count: {gona}")
+    lekha_ti.bodlao(gona)
 })
-sari.botam("Reset", kaj () {
-    gona = 0
-    lekha_ti.bodlao("Count: 0")
-}).pechon("#0d6b49").rong("white")
-
-amar_janala.chabi_chap(kaj (chabi_ti) {      # the keyboard: chabi_ti is "a", "5", "Enter", ...
-    jodi chabi_ti == " " { lekha_ti.bodlao("Count: {gona} (space pressed)") }
-})
-amar_janala.chalao()
 ```
 
-| App words | What they do |
-| --- | --- |
-| `janala("Title", width, height)` | a window |
-| `w.lekha(lekha)`, `w.botam(lekha, kaj)`, `w.ghor(lekha)` | text, a button, an input box (read it with `.man()`) |
-| `w.sari()` | a row: what you add to it sits side by side |
-| `w.pechon(rong)`, `w.chabi_chap(kaj)`, `w.pore(second, kaj)` | background color, keyboard, run later |
-| `x.bodlao(lekha)`, `x.man()` | change / read the text of a text, button or box |
-| `x.rong(rong)`, `x.pechon(rong)`, `x.akar(akar)`, `x.dane()` | text color, background, text size, text on the right |
-| `w.chalao()`, `w.bondho()` | open the window / close it |
+**A website** (`examples/12_website.be`), then open http://localhost:8000:
 
-See `examples/app/` for the counter and the full calculator.
-
-## BE inside a web page
-
-```html
-<button id="botam">Click me</button>
-<p id="lekha"></p>
-<script src="be-web.js"></script>
-<script type="text/be">
-    dhoro gona = 0
-    khojo("#botam").chap(kaj () {
-        gona += 1
-        khojo("#lekha").bodlao("Clicked {gona} times").rong("green")
-    })
-</script>
+```be
+dhoro site = website()
+site.pata("/", kaj (r) { ferot "<h1>Assalamu alaikum!</h1>" })
+site.pata("/hello/:naam", kaj (r) { ferot "Hello {r.ongsho["naam"]}" })
+site.pata("/api", kaj (r) { ferot {"ok": sotti} })      # a dictionary is sent as JSON
+site.chalao(8000)
 ```
 
-| Page words | What they do |
-| --- | --- |
-| `khojo("#id")`, `shob_khojo(".class")`, `banao("li")` | find one element, find all, make a new one |
-| `el.bodlao(lekha)`, `el.man()`, `el.html(lekha)` | change its text / read its text or what was typed / set its HTML |
-| `el.chap(kaj)`, `el.chabi_chap(kaj (chabi_ti) { ... })` | run a kaj when it is clicked / when a key is pressed in it |
-| `el.jog(jinish)`, `el.muchho()`, `el.bad()` | add something inside it / empty it / remove it from the page |
-| `el.chinho("done", sotti)`, `el.lukao(sotti)` | mark it (a CSS class) / hide it |
-| `el.rong(rong)`, `el.pechon(rong)`, `el.akar(akar)`, `el.dane()` | text color, background, text size, text on the right |
+Windows use Python's tkinter. If `./be run examples/11_counter_app.be` says
+tkinter is missing, install it once: `brew install python-tk`.
 
-`be-web.js` is in the `playground` folder. See `examples/browser/index.html` for a to-do list. A `janala()` app or a `website()` also works on your own page: it appears inside an element with `id="be-app"`, or at the end of the page.
+---
 
-## Web playground
+## Packages: BE Package Hub
 
-Open `playground/index.html` in a browser, or publish it with GitHub Pages so anyone can try BE from a link. Programs, apps and websites all run there. Apps and websites show in a preview under the code, and a website's links, forms and `fetch()` calls are answered by your BE code, right in the browser.
-
-The Playground includes syntax highlighting, examples, Run/Stop, output and error reporting, interactive app/website previews, copy/download, and local draft saving. See [Playground Guide](docs/PLAYGROUND_GUIDE.md) for Windows setup and GitHub Pages publishing.
-
-## Learn BE
-
-Open `playground/learn.html` in a browser: the whole course (`learn/course.md`) on one side and a live BE workspace on the other.
-
-- **▶ Try it** on any example puts it in the editor and runs it.
-- **Try it exercises** (30 of them): click **Start**, write the code, then **Check my code**. BE runs it with test answers and says what is right and what to fix. **Show answer** is there for when you are stuck.
-- **Files**: several files in tabs (`main.be`, `hishab.be`, ...), so `anao` works, and `file_lekho` / `file_porho` save into a pretend folder, so Lesson 12 runs in the browser too.
-- **Apps, websites and HTML pages** open in the preview under the code.
-- **Progress and code** stay in the browser. It works on phones (Lesson and Code tabs at the top).
-
-The lessons come from `learn/course.md`: after changing the course, run `python tools/sync.py` to rebuild `playground/lessons.js`. How each exercise is checked is in `tools/build_learn.py`.
-
-## Tests
+Share code between projects and with other people.
 
 ```
-pip install pytest
-python -m pytest
+./be hub                       # start the hub website at http://localhost:7100
 ```
 
-## Changing keywords
-
-Edit `be/keywords.py`, then run:
+In a package folder:
 
 ```
-python tools/sync.py
-python -m pytest
+be pkg init                    # makes be.json, main.be, README.md
+be pkg register                # make an account on the hub (once)
+be pkg publish                 # share it
 ```
 
-## Making the BE installer
-
-Every time you publish a release on GitHub, GitHub builds BE for Windows (`BE-Setup.exe` and `be-windows.exe`), Mac and Linux and adds the files to the release page (`.github/workflows/build-be.yml`). You can also build it on your own computer:
+In any project:
 
 ```
-python -m pip install pyinstaller
-python tools/build_exe.py           # makes dist/be-windows.exe (or be-macos, be-linux)
-iscc installer/be.iss               # Windows only, with Inno Setup: makes dist/BE-Setup.exe
+be pkg install mathkit         # downloads into be_packages/, saves be.json and be-lock.json
 ```
 
-Inside the installed BE, `python("name")` can use Python's standard library (`math`, `datetime`, `json`, `random`, ...). For other Python libraries, install BE with pip instead.
+```be
+anao "mathkit"
+dekhao borgo(5)
+```
 
-## Project layout
+More: `be pkg` (all commands), and the **Publish** page on the hub.
+The hub checks names, owners, versions, sizes and unsafe file paths, and never runs package code.
+
+---
+
+## Online playground
+
+`./be playground` runs the browser playground on this computer
+(http://localhost:8080). It has examples, a Share button that puts your code in
+the link, and safe limits: no files, no Python, 5 seconds per run, programs run
+in a separate process.
+
+To put it online, connect the GitHub repo to Render — `render.yaml` is ready.
+(Hosting may cost money; check Render's plans first.)
+
+---
+
+## BE for VS Code
+
+Cmd+Shift+P → **Developer: Install Extension from Location…** → choose `vscode-be`.
+You get colors, live red underlines from the real BE parser, hover help for
+every BE word, completion, snippets (type `jodi` + Tab) and a ▶ Run button.
+Without the extension you can still press **Cmd+Shift+B** → **BE: Run this file**.
+
+---
+
+## All commands
 
 ```
-be/keywords.py           every keyword
-be/lexer.py              text -> tokens
-be/parser.py             tokens -> syntax tree
-be/interpreter.py        runs the syntax tree
-be/builtin_functions.py  lomba, shajao, json_banao, ...
-be/computer.py           websites, apps (windows), files, Python libraries
-be/values.py             how values print and compare
-be/suggest.py            "Did you mean...?" hints, including English -> Banglish
-be/errors.py             error messages
-be/cli.py                the `be` command
-examples/                sample programs (website/, app/, browser/, python/ inside)
-tests/                   automatic tests
-playground/              BE in JavaScript (be.js: also apps, websites and page words), be-web.js, the playground and learn.html
-tools/sync.py            keeps VS Code colors, the JavaScript version, the lessons and the installer in step
-tools/build_learn.py     turns learn/course.md into the Learn BE page's lessons and exercise checks
-learn/course.md          the Learn BE course (15 lessons, projects, answers)
-tools/build_exe.py       builds BE as its own program (be.exe), no Python needed to use it
-installer/be.iss         the Windows installer (BE-Setup.exe)
-.github/workflows/       GitHub builds the installer for every release
-vscode-be/               VS Code syntax colors for .be files
+./be run file.be        run a program        (./be file.be works too)
+./be step file.be       run one line at a time and watch the variables
+./be                    type BE code and see answers right away
+./be learn              list lessons and your progress
+./be learn 3            show lesson 3
+./be check 3            check your answer for lesson 3
+./be words              all BE words
+./be words dekhao       help for one word (English works: ./be words print)
+./be explain E05        explain an error code
+./be new game           make game.be with a starter program
+./be studio             open BE Studio in your browser
+./be playground         run the BE Playground
+./be pkg ...            use and share packages
+./be hub                run the BE Package Hub
+./be version
+```
+
+Want `be` without `./` in any folder? Run once here: `pip3 install -e .`
+
+---
+
+## BE in one page
+
+See **[CHEATSHEET.md](CHEATSHEET.md)** for every word, or run `./be words`.
+
+| BE | English | Example |
+|---|---|---|
+| `dhoro` | let / new variable | `dhoro taka = 500` |
+| `dekhao` | print | `dekhao "Hello", naam` |
+| `jodi` / `nahole` | if / else | `jodi x > 5 { ... } nahole { ... }` |
+| `ghuro ... bar` | repeat | `ghuro 3 bar { ... }` |
+| `ghuro i = 1 theke 10` | for loop | `ghuro i = 1 theke 10 dhap 2 { ... }` |
+| `protiti x list theke` | for each | `protiti fol fruits theke { ... }` |
+| `jotokkhon` | while | `jotokkhon x < 10 { ... }` |
+| `thamo` / `agao` | break / continue | |
+| `kaj` / `ferot` | function / return | `kaj jog(a, b) { ferot a + b }` |
+| `shreni` / `ei` / `upor` | class / this / super | `shreni Manush { kaj shuru(naam) { ei.naam = naam } }` |
+| `chesta` / `nahole` / `chhuro` | try / catch / throw | `chesta { ... } nahole bhul { ... }` |
+| `anao` | import a file or package | `anao "helper.be"`, `anao "mathkit"` |
+| `sotti` / `mittha` / `kichuna` | true / false / null | |
+| `ebong` / `othoba` / `na` / `moddhe` | and / or / not / in | |
+
+---
+
+## Folder map
+
+```
+banglish-be/
+├── be                     the command you run (./be ...)
+├── be_lang/               BE itself (Python, no extra packages)
+│   ├── lexer.py           reads text into words and symbols
+│   ├── parser.py          understands the grammar, catches mistakes early
+│   ├── interpreter.py     runs the program
+│   ├── builtins.py        lomba, jukto, shajao ... and janala, website
+│   ├── web.py             websites (website, pata, chalao)
+│   ├── gui.py             desktop apps (janala, botam, lekha ...)
+│   ├── errors.py          friendly errors and `be explain`
+│   ├── words.py           every BE word + English hints
+│   ├── stepper.py         `be step`
+│   ├── learn.py           `be learn` and `be check`
+│   ├── studio.py          BE Studio and BE Playground server
+│   ├── studio_static/     the Studio page
+│   ├── packages.py        package rules (be.json, versions, safe archives)
+│   ├── pkgcli.py          `be pkg`
+│   ├── hub.py             BE Package Hub website and API
+│   ├── repl.py            typing code line by line
+│   └── cli.py             the `be` command
+├── learn/                 14 lessons (README.md + exercise.be + expected.txt)
+├── examples/              12 programs: calculator, games, classes, an app, a website
+├── tests/                 automatic tests: python3 -m unittest discover tests
+├── vscode-be/             the VS Code extension
+├── .vscode/               VS Code tasks (Cmd+Shift+B) and settings
+├── render.yaml            settings to put the playground online
+├── CHEATSHEET.md
+├── ROADMAP.md
+└── README.md
 ```
 
 ## License
 
-MIT License. Copyright (c) 2026 Jonayed Hossain. See [LICENSE](LICENSE).
-
-## Dynamic runtime (BE 3.1.0)
-
-BE is dynamically typed: a variable can hold a number, text, boolean, list, dictionary, function, class or object, and later be assigned a value of another type. Type declarations are not required. Use `dhoron(value)` to inspect a value at runtime and `ache(container, key)` to safely check whether a dictionary key, list/text position, object field/method or class method exists.
-
-```be
- dhoro value = 42
- dekhao dhoron(value)       # number
- value = "Banglish"
- dekhao dhoron(value)       # text
- value = sotti
- dekhao dhoron(value)      # boolean
-
- dhoro profile = {"name": "Ari"}
- jodi ache(profile, "name") tahole {
-     dekhao profile.name
- }
-```
-
-The Python interpreter and browser interpreter both implement these runtime checks. This is a dynamic-typing foundation, not a claim that every advanced dynamic-language feature or production-hardening milestone is complete. See [Dynamic Runtime](docs/DYNAMIC_RUNTIME.md).
-
-## Project Aethrix developer tools (preview)
-
-Install the source checkout with `python -m pip install -e ".[dev]"`, then create a project:
-
-```bash
-aethrix init my-first-app
-cd my-first-app
-aethrix run
-aethrix test
-```
-
-The preview also includes a local-folder package workflow. See [the ecosystem guide](docs/ecosystem/README.md) and [roadmap](docs/ecosystem/ROADMAP.md) for exact capabilities and limitations.
+MIT — Copyright (c) 2026 Jonayed Hossain. See [LICENSE](LICENSE).

@@ -2,10 +2,36 @@
   "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
   "name": "BE",
   "scopeName": "source.be",
-  "comment": "Made by tools/sync.py from be/keywords.py. Do not edit by hand.",
   "patterns": [
     {
-      "include": "#code"
+      "include": "#comment"
+    },
+    {
+      "include": "#string-double"
+    },
+    {
+      "include": "#string-single"
+    },
+    {
+      "include": "#function-def"
+    },
+    {
+      "include": "#class-def"
+    },
+    {
+      "include": "#keywords"
+    },
+    {
+      "include": "#numbers"
+    },
+    {
+      "include": "#builtins"
+    },
+    {
+      "include": "#calls"
+    },
+    {
+      "include": "#operators"
     }
   ],
   "repository": {
@@ -13,23 +39,40 @@
       "name": "comment.line.number-sign.be",
       "match": "#.*$"
     },
-    "template": {
-      "name": "meta.template.expression.be",
-      "begin": "(?<!\\\\)\\{",
+    "escape": {
+      "name": "constant.character.escape.be",
+      "match": "\\\\[nt\\\\\"'0{}]"
+    },
+    "interpolation": {
+      "name": "meta.interpolation.be",
+      "begin": "\\{",
       "end": "\\}",
       "beginCaptures": {
         "0": {
-          "name": "punctuation.section.embedded.begin.be"
+          "name": "punctuation.section.interpolation.begin.be"
         }
       },
       "endCaptures": {
         "0": {
-          "name": "punctuation.section.embedded.end.be"
+          "name": "punctuation.section.interpolation.end.be"
         }
       },
+      "contentName": "meta.embedded.be",
       "patterns": [
         {
-          "include": "#code"
+          "include": "#keywords"
+        },
+        {
+          "include": "#numbers"
+        },
+        {
+          "include": "#builtins"
+        },
+        {
+          "include": "#calls"
+        },
+        {
+          "include": "#operators"
         }
       ]
     },
@@ -39,11 +82,10 @@
       "end": "\"|$",
       "patterns": [
         {
-          "name": "constant.character.escape.be",
-          "match": "\\\\."
+          "include": "#escape"
         },
         {
-          "include": "#template"
+          "include": "#interpolation"
         }
       ]
     },
@@ -53,96 +95,82 @@
       "end": "'|$",
       "patterns": [
         {
-          "name": "constant.character.escape.be",
-          "match": "\\\\."
+          "include": "#escape"
         },
         {
-          "include": "#template"
+          "include": "#interpolation"
         }
       ]
     },
-    "definition": {
-      "match": "\\b(kaj|shreni)\\s+([A-Za-z_][A-Za-z0-9_]*)",
+    "function-def": {
+      "match": "\\b(kaj)\\s+([A-Za-z_][A-Za-z0-9_]*)",
       "captures": {
         "1": {
-          "name": "storage.type.be"
+          "name": "storage.type.function.be"
         },
         "2": {
           "name": "entity.name.function.be"
         }
       }
     },
-    "number": {
-      "name": "constant.numeric.be",
-      "match": "\\b[0-9]+(\\.[0-9]+)?\\b"
+    "class-def": {
+      "match": "\\b(shreni)\\s+([A-Za-z_][A-Za-z0-9_]*)",
+      "captures": {
+        "1": {
+          "name": "storage.type.class.be"
+        },
+        "2": {
+          "name": "entity.name.type.class.be"
+        }
+      }
     },
-    "builtin": {
-      "name": "support.function.builtin.be",
-      "match": "\\b(choto_hater|boro_hater|json_banao|json_porho|file_porho|file_lekho|shob_khojo|parishkar|file_ache|web_theke|borgomul|poromman|file_jog|jiggesh|shonkha|bad_dao|elomelo|website|dhoron|jogfol|shajao|bodlao|kothay|shomoy|python|ghumao|janala|lomba|lekha|jukto|choto|chabi|uttor|khojo|banao|notun|ache|boro|ulta|bhag|jora|pore|gol|man|js)\\b(?=\\s*\\()"
-    },
-    "function-call": {
-      "name": "entity.name.function.call.be",
-      "match": "\\b[A-Za-z_][A-Za-z0-9_]*(?=\\s*\\()"
-    },
-    "operator": {
-      "name": "keyword.operator.be",
-      "match": "==|!=|<=|>=|\\+=|-=|\\*=|/=|[-+*/%=<>]"
-    },
-    "keyword-control": {
-      "name": "keyword.control.be",
-      "match": "\\b(jotokkhon|porjonto|protiti|nahole|chesta|tahole|dekhao|chhuro|ghuro|theke|thamo|ferot|anao|dhap|jodi|agao|bar)\\b"
-    },
-    "keyword-declaration": {
-      "name": "storage.type.be",
-      "match": "\\b(shreni|dhoro|kaj)\\b"
-    },
-    "keyword-logic": {
-      "name": "keyword.operator.logical.be",
-      "match": "\\b(othoba|moddhe|ebong|na)\\b"
-    },
-    "constant": {
-      "name": "constant.language.be",
-      "match": "\\b(kichuna|mittha|sotti|upor|ei)\\b"
-    },
-    "code": {
+    "keywords": {
       "patterns": [
         {
-          "include": "#comment"
+          "name": "keyword.control.be",
+          "match": "\\b(jodi|tahole|nahole|jotokkhon|ghuro|bar|theke|porjonto|dhap|protiti|thamo|agao|ferot|chesta|chhuro|anao)\\b"
         },
         {
-          "include": "#string-double"
+          "name": "storage.type.be",
+          "match": "\\b(dhoro|kaj|shreni)\\b"
         },
         {
-          "include": "#string-single"
+          "name": "support.function.print.be",
+          "match": "\\b(dekhao)\\b"
         },
         {
-          "include": "#definition"
+          "name": "constant.language.be",
+          "match": "\\b(sotti|mittha|kichuna)\\b"
         },
         {
-          "include": "#keyword-control"
+          "name": "keyword.operator.logical.be",
+          "match": "\\b(ebong|othoba|na|moddhe)\\b"
         },
         {
-          "include": "#keyword-declaration"
-        },
-        {
-          "include": "#keyword-logic"
-        },
-        {
-          "include": "#constant"
-        },
-        {
-          "include": "#number"
-        },
-        {
-          "include": "#builtin"
-        },
-        {
-          "include": "#function-call"
-        },
-        {
-          "include": "#operator"
+          "name": "variable.language.be",
+          "match": "\\b(ei|upor)\\b"
         }
       ]
+    },
+    "numbers": {
+      "name": "constant.numeric.be",
+      "match": "\\b\\d+(\\.\\d+)?\\b"
+    },
+    "builtins": {
+      "name": "support.function.builtin.be",
+      "match": "\\b(choto_hater|boro_hater|json_banao|json_porho|file_porho|file_lekho|parishkar|file_ache|borgomul|poromman|file_jog|jiggesh|shonkha|bad_dao|elomelo|dhoron|shomoy|jogfol|shajao|bodlao|kothay|ghumao|python|lomba|lekha|jukto|choto|chabi|ache|ulta|bhag|jora|boro|gol|man)\\b(?=\\s*\\()"
+    },
+    "calls": {
+      "match": "\\b([A-Za-z_][A-Za-z0-9_]*)\\s*(?=\\()",
+      "captures": {
+        "1": {
+          "name": "entity.name.function.call.be"
+        }
+      }
+    },
+    "operators": {
+      "name": "keyword.operator.be",
+      "match": "==|!=|<=|>=|\\+=|-=|\\*=|/=|[-+*/%<>=]"
     }
   }
 }
