@@ -18,22 +18,47 @@ from .interpreter import Interpreter
 PROGRESS_FILE = ".progress.json"
 
 
+LESSON_COPY = "be-lessons"
+
+
 def find_learn_dir(start=None):
-    """The learn/ folder: next to the be_lang package, or in the current folder."""
+    """The lessons folder you work in.
+
+    In the banglish-be project it is learn/. After `pip install be-lang`,
+    the first `be learn` copies the lessons to ./be-lessons so you can edit them.
+    """
     candidates = []
     here = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
     candidates.append(os.path.join(here, "learn"))
     cwd = os.path.abspath(start or os.getcwd())
     while True:
         candidates.append(os.path.join(cwd, "learn"))
+        candidates.append(os.path.join(cwd, LESSON_COPY))
         parent = os.path.dirname(cwd)
         if parent == cwd:
             break
         cwd = parent
     for c in candidates:
-        if os.path.isdir(c):
+        if os.path.isdir(c) and any(n[:2].isdigit() for n in os.listdir(c)):
             return c
     return None
+
+
+def packaged_lessons():
+    """Lessons inside an installed be-lang package (be_lang/lessons)."""
+    path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "lessons")
+    return path if os.path.isdir(path) else None
+
+
+def copy_lessons(out):
+    import shutil
+    src = packaged_lessons()
+    if not src:
+        return None
+    target = os.path.join(os.getcwd(), LESSON_COPY)
+    shutil.copytree(src, target, ignore=shutil.ignore_patterns("__pycache__", "__init__.py", ".progress.json"))
+    out.write("Copied the BE lessons to %s/\n\n" % LESSON_COPY)
+    return target
 
 
 def lessons(learn_dir):
@@ -94,9 +119,9 @@ def resolve_lesson(arg, learn_dir):
 
 
 def cmd_learn(arg, out, color):
-    learn_dir = find_learn_dir()
+    learn_dir = find_learn_dir() or copy_lessons(out)
     if learn_dir is None:
-        out.write("No learn/ folder found. Run this inside the banglish-be folder.\n")
+        out.write("No lessons found. Run this inside the banglish-be folder.\n")
         return 1
     all_lessons = lessons(learn_dir)
     done = load_progress(learn_dir)

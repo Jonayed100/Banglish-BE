@@ -7,10 +7,15 @@ name = "be-lang"
 version = "4.0.0"
 description = "BE - the Banglish programming language (easy-learning edition)"
 readme = "README.md"
+keywords = ["bangla", "banglish", "programming-language", "interpreter", "education", "beginners"]
 license = { text = "MIT" }
 authors = [{ name = "Jonayed Hossain", email = "jonayedhossain236@gmail.com" }]
 requires-python = ">=3.8"
 classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Education",
+    "Natural Language :: Bengali",
+    "Operating System :: OS Independent",
     "Programming Language :: Python :: 3",
     "License :: OSI Approved :: MIT License",
     "Topic :: Education",
@@ -18,14 +23,23 @@ classifiers = [
 ]
 
 [project.scripts]
-be = "be_lang.cli:main"
+be = "be_lang.cli:entry"
 
 [project.urls]
 Homepage = "https://github.com/Jonayed100/Banglish-BE"
 Playground = "https://banglish-be-playground.onrender.com"
 
 [tool.setuptools]
-packages = ["be_lang"]
+# The lessons (learn/) and examples (examples/) ship inside the package,
+# so `pip install be-lang` users get them too.
+packages = ["be_lang", "be_lang.lessons", "be_lang.examples"]
+
+[tool.setuptools.package-dir]
+"be_lang" = "be_lang"
+"be_lang.lessons" = "learn"
+"be_lang.examples" = "examples"
 
 [tool.setuptools.package-data]
-be_lang = ["studio_static/*.html"]
+"be_lang" = ["studio_static/*.html"]
+"be_lang.lessons" = ["*.md", "*/*.md", "*/*.be", "*/*.txt"]
+"be_lang.examples" = ["*.be"]

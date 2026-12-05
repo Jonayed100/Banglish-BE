@@ -29,6 +29,14 @@ BE is a full ecosystem:
 
 Nothing to install: BE only needs Python 3, which your Mac already has.
 
+### Install with pip (any computer with Python 3.8+)
+
+```
+pip install be-lang
+be learn          # copies the 14 lessons to ./be-lessons and shows them
+be studio         # opens BE Studio in your browser
+```
+
 ---
 
 ## Start in 1 minute (Mac, VS Code)

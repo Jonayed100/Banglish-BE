@@ -279,5 +279,13 @@ def main(argv=None):
     return 1
 
 
+def entry():
+    """The `be` command installed by pip."""
+    try:
+        sys.exit(main())
+    except BrokenPipeError:
+        sys.exit(0)
+
+
 if __name__ == "__main__":
-    sys.exit(main())
+    entry()

@@ -173,6 +173,8 @@ class Studio:
 
     def examples(self):
         folder = os.path.join(PROJECT_ROOT, "examples")
+        if not os.path.isdir(folder):
+            folder = os.path.join(HERE, "examples")      # installed with pip
         out = []
         if os.path.isdir(folder):
             for name in sorted(os.listdir(folder)):
