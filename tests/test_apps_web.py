@@ -132,3 +132,23 @@ class WebsiteTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class OnlineGameTests(unittest.TestCase):
+    def test_kata_kuti(self):
+        path = os.path.join(ROOT, "examples", "13_kata_kuti_online.be")
+        with open(path, encoding="utf-8") as f:
+            source = f.read().replace("site.chalao(8000, sotti)", "")
+        interp = Interpreter(out=io.StringIO())
+        interp.run(source, path)
+        site = interp.globals.vars["site"]
+        get = lambda p: site.handle("GET", p)[2].decode()
+        get("/join?naam=Rina&pala=X")
+        get("/join?naam=Karim&pala=O")
+        self.assertIn("Your turn, Rina!", get("/khela?ami=X"))
+        for who, box in [("X", 0), ("O", 3), ("X", 1), ("O", 4), ("X", 2)]:
+            get("/chal?ami=%s&ghor=%d" % (who, box))
+        self.assertEqual(interp.globals.vars["jitlo"], "X")
+        self.assertIn("Rina (X) wins!", get("/khela?ami=O"))
+        get("/notun?ami=X")
+        self.assertEqual(interp.globals.vars["ghor"], [""] * 9)

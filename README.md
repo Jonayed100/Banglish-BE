@@ -114,6 +114,10 @@ site.pata("/api", kaj (r) { ferot {"ok": sotti} })      # a dictionary is sent a
 site.chalao(8000)
 ```
 
+**An online game** (`examples/13_kata_kuti_online.be`): Kata-Kuti (tic-tac-toe)
+for two players on different phones or computers. `site.chalao(8000, sotti)` lets
+everyone on the same Wi-Fi join; on Render it is online for everyone.
+
 Windows use Python's tkinter. If `./be run examples/11_counter_app.be` says
 tkinter is missing, install it once: `brew install python-tk`.
 
@@ -244,7 +248,7 @@ banglish-be/
 │   ├── repl.py            typing code line by line
 │   └── cli.py             the `be` command
 ├── learn/                 14 lessons (README.md + exercise.be + expected.txt)
-├── examples/              12 programs: calculator, games, classes, an app, a website
+├── examples/              13 programs: calculator, games, classes, an app, a website, an online game
 ├── tests/                 automatic tests: python3 -m unittest discover tests
 ├── vscode-be/             the VS Code extension
 ├── .vscode/               VS Code tasks (Cmd+Shift+B) and settings

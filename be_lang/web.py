@@ -49,6 +49,19 @@ def _flat(qs):
     return {k: _maybe_number(v[-1]) for k, v in qs.items()}
 
 
+def _local_ip():
+    """This computer's address on the Wi-Fi (no data is sent anywhere)."""
+    import socket
+    s = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+    try:
+        s.connect(("10.255.255.255", 1))
+        return s.getsockname()[0]
+    except OSError:
+        return "127.0.0.1"
+    finally:
+        s.close()
+
+
 class Request(NativeObject):
     be_type = "request"
     be_fields = ("pata", "poddhoti", "prosno", "ghor", "ongsho", "lekha", "json", "tottho")
@@ -180,12 +193,21 @@ class Website(NativeObject):
             ctype += "; charset=utf-8"
         return status, ctype, body.encode("utf-8")
 
-    def chalao(self, port=8000):
+    def chalao(self, port=8000, sobar_jonno=False):
+        """Start the website.
+
+        site.chalao(8000)          only this computer:  http://localhost:8000
+        site.chalao(8000, sotti)   also phones and computers on the same Wi-Fi
+        On a server like Render (PORT is set), it uses that port for everyone.
+        """
         if os.environ.get("BE_NO_SERVER"):
             raise BeRuntimeError("Websites can't start here. Run this file from the terminal: "
                                  "./be run yourfile.be", code="E16")
         if not is_number(port):
             raise BeTypeError("chalao needs a port number, like 8000.", code="E10")
+        host = "0.0.0.0" if sobar_jonno else "127.0.0.1"
+        if os.environ.get("PORT", "").isdigit():
+            port, host = int(os.environ["PORT"]), "0.0.0.0"
         site = self
 
         class Handler(BaseHTTPRequestHandler):
@@ -207,11 +229,13 @@ class Website(NativeObject):
                 sys.stdout.flush()
 
         try:
-            server = HTTPServer(("127.0.0.1", int(port)), Handler)
+            server = HTTPServer((host, int(port)), Handler)
         except OSError:
             raise BeRuntimeError("Port %d is busy. Try another number, like site.chalao(%d)."
                                  % (port, int(port) + 1), code="E16")
         self.interp.write("Website running at http://localhost:%d   (press Ctrl+C to stop)\n" % port)
+        if host == "0.0.0.0" and not os.environ.get("PORT"):
+            self.interp.write("Others on your Wi-Fi can open: http://%s:%d\n" % (_local_ip(), port))
         try:
             server.serve_forever()
         except KeyboardInterrupt:

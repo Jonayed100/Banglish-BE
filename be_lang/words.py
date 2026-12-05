@@ -95,7 +95,7 @@ METHODS_DOC = {
     # website
     "pata":       ("site", 'site.pata("/", kaj (r) { ferot "Hi" })', "add a page; the kaj gets the request r"),
     "fileguli":   ("site", 'site.fileguli("/static", "public")', "serve the files of a folder"),
-    "chalao":     ("site", "site.chalao(8000)", "start the website at http://localhost:8000"),
+    "chalao":     ("site", "site.chalao(8000)", "start the website at http://localhost:8000 (add sotti to let others on your Wi-Fi join)"),
     "prosno":     ("request", 'r.prosno["q"]', "query values: /search?q=aam"),
     "ghor":       ("request / window", 'r.ghor["naam"]   or   w.ghor("")', "form values sent with POST / a text box in a window"),
     "ongsho":     ("request", 'r.ongsho["naam"]', 'parts of the path: "/user/:naam"'),
