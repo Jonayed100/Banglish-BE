@@ -251,6 +251,8 @@ def make_handler(studio):
                     config = {"mode": studio.mode, "token": studio.token, "version": __version__,
                               "project": os.path.basename(studio.root)}
                     page = template.replace("/*BE_CONFIG*/", "window.BE = %s;" % json.dumps(config))
+                    if studio.mode == "playground":
+                        page = page.replace("<title>BE Studio</title>", "<title>BE Playground</title>", 1)
                     return self.send(200, page, "text/html; charset=utf-8")
                 if path == "/api/words":
                     return self.send_json(words_data())

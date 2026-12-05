@@ -22,7 +22,7 @@ BE is a full ecosystem:
 |---|---|---|
 | **BE Language** | the language, its engine, 38 built-in functions, apps and websites | `./be run file.be` |
 | **BE Studio** | a code editor for BE that opens in your browser | `./be studio` |
-| **BE Playground** | the online version anyone can use, ready for Render | `./be playground` |
+| **BE Playground** | the online version anyone can use: **https://banglish-be-playground.onrender.com** | `./be playground` |
 | **BE Package Hub** | a website to share BE libraries + the `be pkg` command | `./be hub` |
 | **BE for VS Code** | colors, live errors, hover help, Run button | `vscode-be/` |
 | **Lessons** | 14 lessons that check your answers | `./be learn` |
@@ -150,8 +150,9 @@ The hub checks names, owners, versions, sizes and unsafe file paths, and never r
 the link, and safe limits: no files, no Python, 5 seconds per run, programs run
 in a separate process.
 
-To put it online, connect the GitHub repo to Render — `render.yaml` is ready.
-(Hosting may cost money; check Render's plans first.)
+It is online at **https://banglish-be-playground.onrender.com** (a free Render
+web service, so the first visit after a quiet time takes up to a minute to wake up).
+The old address banglish-be.onrender.com forwards there (`playground/`).
 
 ---
 

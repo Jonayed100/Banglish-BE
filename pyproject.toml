@@ -22,7 +22,7 @@ be = "be_lang.cli:main"
 
 [project.urls]
 Homepage = "https://github.com/Jonayed100/Banglish-BE"
-Playground = "https://banglish-be.onrender.com"
+Playground = "https://banglish-be-playground.onrender.com"
 
 [tool.setuptools]
 packages = ["be_lang"]
