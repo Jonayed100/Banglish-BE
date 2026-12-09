@@ -21,59 +21,17 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import parse_qs, unquote, urlsplit
 
 from . import __version__
-from .errors import BeError, format_error
-from .parser import parse
-from .words import KEYWORDS, BUILTINS_DOC, METHODS_DOC
+# The running itself lives in runner.py, so the browser playground can use it too.
+from .runner import (MAX_OUTPUT, error_json, exec_request, ran_too_long,  # noqa: F401
+                     syntax_check, words_data)
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 PROJECT_ROOT = os.path.dirname(HERE)
 HTML_FILE = os.path.join(HERE, "studio_static", "studio.html")
 SKIP = {"__pycache__", "be_packages", "dist", "node_modules", ".git"}
-MAX_OUTPUT = 200000
-
-
-def error_json(e, source=None):
-    if e.source is None and source is not None:
-        e.source = source
-    return {"kind": e.kind, "message": e.message, "line": e.line, "col": e.col,
-            "length": e.length, "hint": e.hint, "fix": e.fix, "code": e.code,
-            "file": os.path.basename(e.filename) if e.filename else None,
-            "text": format_error(e, color=False)}
 
 
 # ------------------------------------------------------------ running code
-
-def exec_request(req):
-    """Runs in the child process (be _exec). Returns a JSON-able dict."""
-    from .interpreter import Interpreter
-    from .stepper import Stepper
-    out = io.StringIO()
-    code = req.get("code", "")
-    filename = req.get("path") or "playground.be"
-    inputs = req.get("input", "")
-    lines = inputs.splitlines() if isinstance(inputs, str) else []
-    tracer = Stepper(out=out, pause=False, color=False) if req.get("step") else None
-    interp = Interpreter(out=out, input_lines=lines, echo_input=True, tracer=tracer,
-                         time_limit=req.get("time_limit", 10))
-    error = None
-    try:
-        interp.run(code, filename)
-    except BeError as e:
-        error = error_json(e, code)
-    except RecursionError:
-        error = {"kind": "Runtime error", "message": "The program went too deep.", "code": "E21",
-                 "line": None, "text": "Runtime error: The program went too deep."}
-    except Exception as e:      # a bug in BE itself: still answer
-        if type(e).__name__ == "StopStepping":
-            pass
-        else:
-            error = {"kind": "Error", "message": "Internal error: %s" % e, "line": None,
-                     "text": "Internal error: %s" % e}
-    text = out.getvalue()
-    if len(text) > MAX_OUTPUT:
-        text = text[:MAX_OUTPUT] + "\n... (output cut, too long)\n"
-    return {"output": text, "error": error}
-
 
 def _limit_resources(cpu_seconds):
     def apply():
@@ -103,31 +61,12 @@ def run_in_child(req, sandbox, timeout):
                               capture_output=True, text=True, timeout=timeout + 2, env=env,
                               cwd=cwd or PROJECT_ROOT, **kwargs)
     except subprocess.TimeoutExpired:
-        return {"output": "", "error": {"kind": "Runtime error", "code": "E26", "line": None,
-                "message": "The program ran too long, so it was stopped. Does a loop never end?",
-                "text": "Runtime error: The program ran too long, so it was stopped. "
-                        "Does a loop never end?\n  More help: be explain E26"}}
+        return {"output": "", "error": ran_too_long()}
     try:
         return json.loads(proc.stdout)
     except ValueError:
         msg = (proc.stderr or "The program stopped unexpectedly.").strip()[-2000:]
         return {"output": "", "error": {"kind": "Error", "line": None, "message": msg, "text": msg}}
-
-
-def syntax_check(code):
-    try:
-        parse(code)
-        return None
-    except BeError as e:
-        return error_json(e, code)
-
-
-def words_data():
-    return {
-        "keywords": {w: {"meaning": m, "example": ex} for w, (_k, m, ex) in KEYWORDS.items()},
-        "builtins": {w: {"english": en, "example": us, "meaning": wh} for w, (en, us, wh) in BUILTINS_DOC.items()},
-        "methods": {w: {"owner": o, "example": us, "meaning": wh} for w, (o, us, wh) in METHODS_DOC.items()},
-    }
 
 
 # ------------------------------------------------------------------ server

@@ -27,7 +27,7 @@ be = "be_lang.cli:entry"
 
 [project.urls]
 Homepage = "https://github.com/Jonayed100/Banglish-BE"
-Playground = "https://banglish-be-playground.onrender.com"
+Playground = "https://banglish-be.onrender.com"
 
 [tool.setuptools]
 # The lessons (learn/) and examples (examples/) ship inside the package,

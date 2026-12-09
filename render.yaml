@@ -1,11 +1,10 @@
-# Deploy the BE Playground on Render (https://render.com).
+# The online BE Playground on Render (https://render.com), as a free static site.
+# BE runs inside the visitor's browser (see playground/README.md), so there is no
+# server to wake up and the playground is always online.
 # Nothing here is deployed automatically: connect the GitHub repo in Render first.
 services:
   - type: web
-    name: be-playground
-    runtime: python
-    buildCommand: "echo BE needs no packages"
-    startCommand: "python3 -m be_lang playground --host 0.0.0.0 --port $PORT --no-browser"
-    envVars:
-      - key: PYTHONUNBUFFERED
-        value: "1"
+    name: banglish-be
+    runtime: static
+    buildCommand: ""
+    staticPublishPath: ./playground
