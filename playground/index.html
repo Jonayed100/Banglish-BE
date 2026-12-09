@@ -2,24 +2,744 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>BE Playground has moved</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="refresh" content="0; url=https://banglish-be-playground.onrender.com/">
-<script>
-  // keep shared code links (#code=...) working
-  location.replace("https://banglish-be-playground.onrender.com/" + location.hash);
-</script>
+<title>BE Playground</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23006a4e'/%3E%3Ccircle cx='15' cy='16' r='8' fill='%23f42a41'/%3E%3C/svg%3E">
+<!-- Made by tools/build_playground.py from be_lang/studio_static/studio.html. Don't edit this file. -->
+<meta name="description" content="Write and run BE, the Banglish programming language, right in your browser.">
+<script>window.BE = {"mode": "playground", "token": "", "version": "4.0.0", "project": "playground", "data": "be-data.json?v=21e165ee88", "worker": "be-worker.js?v=5c61e59fd5&bundle=be-lang.json%3Fv%3D5ffde5521d"};</script>
+<script src="be-browser.js?v=9d54b301ef"></script>
 <style>
-  body{margin:0;min-height:100vh;display:grid;place-items:center;background:#0d1411;color:#e6efe9;
-    font:17px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;text-align:center}
-  a{color:#1fbf75}
+:root{
+  --bg:#0d1411;--panel:#131d18;--panel2:#18241e;--line:#24332b;--text:#e6efe9;--muted:#8ea395;
+  --green:#1fbf75;--green2:#16a364;--red:#f42a41;--yellow:#f2c14e;--blue:#6cb6ff;--purple:#c792ea;
+  --orange:#f78c6c;--code-bg:#0a0f0c;--sel:#1f3a2d;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--text);font:14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+  display:grid;grid-template-rows:48px 1fr 26px;overflow:hidden}
+button{font:inherit;cursor:pointer}
+header{display:flex;align-items:center;gap:10px;padding:0 14px;background:var(--panel);border-bottom:1px solid var(--line)}
+.logo{font-weight:800;font-size:17px;letter-spacing:.2px;margin-right:8px;white-space:nowrap}
+.logo b{color:var(--green)}.logo i{color:var(--red);font-style:normal}
+.file-name{color:var(--muted);font-family:var(--mono);font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.file-name .dirty{color:var(--yellow)}
+.spacer{flex:1}
+.btn{background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:6px 12px;white-space:nowrap}
+.btn:hover{border-color:var(--green)}
+.btn.primary{background:var(--green);color:#03140b;border-color:var(--green);font-weight:700}
+.btn.primary:hover{background:var(--green2)}
+.btn:disabled{opacity:.5;cursor:default}
+select.btn{padding:6px 8px}
+.layout{display:grid;grid-template-columns:260px 1fr;min-height:0}
+.layout.no-side{grid-template-columns:0 1fr}
+aside{background:var(--panel);border-right:1px solid var(--line);display:flex;flex-direction:column;min-height:0;overflow:hidden}
+.tabs{display:flex;border-bottom:1px solid var(--line)}
+.tabs button{flex:1;background:none;border:0;color:var(--muted);padding:9px 4px;border-bottom:2px solid transparent}
+.tabs button.on{color:var(--text);border-bottom-color:var(--green)}
+.side-body{overflow:auto;flex:1;padding:6px 0}
+.tree-item{display:flex;align-items:center;gap:6px;padding:3px 10px;cursor:pointer;color:var(--text);white-space:nowrap;
+  overflow:hidden;text-overflow:ellipsis;font-size:13px;user-select:none}
+.tree-item:hover{background:var(--panel2)}.tree-item.on{background:var(--sel)}
+.tree-item .ic{width:14px;color:var(--muted);flex:none;text-align:center}
+.tree-item.dir{color:var(--muted);font-weight:600}
+.side-actions{display:flex;gap:6px;padding:8px 10px;border-top:1px solid var(--line)}
+.side-actions .btn{flex:1;padding:5px 6px;font-size:12px}
+.lesson{padding:7px 12px;cursor:pointer;display:flex;gap:8px;align-items:flex-start;font-size:13px}
+.lesson:hover{background:var(--panel2)}.lesson.on{background:var(--sel)}
+.lesson .mark{width:18px;height:18px;border-radius:50%;border:1px solid var(--line);flex:none;display:grid;place-items:center;font-size:11px;color:var(--muted)}
+.lesson.done .mark{background:var(--green);border-color:var(--green);color:#03140b}
+.word{padding:6px 12px;border-bottom:1px solid var(--line);font-size:12.5px;cursor:pointer}
+.word:hover{background:var(--panel2)}
+.word b{font-family:var(--mono);color:var(--green);font-size:13px}.word code{font-family:var(--mono);color:var(--muted);font-size:12px;display:block;white-space:pre-wrap}
+.word-search{margin:8px 10px;width:calc(100% - 20px);padding:7px 9px;border-radius:7px;border:1px solid var(--line);background:var(--code-bg);color:var(--text)}
+.group-title{padding:10px 12px 4px;font-size:11px;text-transform:uppercase;letter-spacing:.8px;color:var(--muted)}
+.main{display:grid;grid-template-rows:auto 1fr 6px var(--bottom,230px);min-width:0;min-height:0}
+.lesson-bar{max-height:0;padding:0 16px;overflow:auto;background:var(--panel2)}
+.lesson-bar.show{max-height:38vh;padding:10px 16px;border-bottom:1px solid var(--line)}
+.lesson-bar h2{margin:0 0 4px;font-size:16px}.lesson-bar pre{background:var(--code-bg);padding:8px 10px;border-radius:8px;overflow:auto}
+.lesson-bar code{font-family:var(--mono);font-size:12.5px}
+.lesson-bar p{margin:6px 0}.lesson-bar .close{float:right}
+.editor{position:relative;display:grid;grid-template-columns:52px 1fr;min-height:0;background:var(--code-bg)}
+.gutter{overflow:hidden;color:#4c6156;text-align:right;padding:12px 8px 12px 0;font:13.5px/21px var(--mono);user-select:none;background:var(--code-bg);border-right:1px solid var(--line)}
+.gutter div.err{color:var(--red);font-weight:700}
+.code-wrap{position:relative;min-width:0;min-height:0;overflow:hidden}
+.code-wrap textarea,.code-wrap pre{position:absolute;inset:0;margin:0;padding:12px 16px;font:13.5px/21px var(--mono);tab-size:4;
+  white-space:pre;overflow:auto;border:0;outline:none}
+.code-wrap pre{pointer-events:none;color:var(--text)}
+.code-wrap textarea{background:transparent;color:transparent;caret-color:#fff;resize:none;z-index:1}
+.code-wrap textarea::selection{background:rgba(31,191,117,.28);color:transparent}
+.t-k{color:var(--purple)}.t-d{color:var(--blue)}.t-p{color:var(--green);font-weight:600}.t-c{color:#5f7a6b;font-style:italic}
+.t-s{color:#c3e88d}.t-n{color:var(--orange)}.t-b{color:#82aaff}.t-f{color:var(--yellow)}.t-v{color:var(--orange)}.t-o{color:#89ddff}
+.t-i{color:var(--text)}.t-ib{color:var(--green)}
+.eline{background:rgba(244,42,65,.16);box-shadow:inset 3px 0 0 var(--red)}
+.err-bar{position:absolute;left:52px;right:0;bottom:0;background:#2a1116;border-top:1px solid var(--red);color:#ffd3d9;
+  padding:6px 14px;font-size:13px;z-index:3;display:none}
+.err-bar.show{display:block}.err-bar b{color:#fff}
+.editor.has-err .code-wrap textarea,.editor.has-err .code-wrap pre{bottom:34px}
+.splitter{background:var(--line);cursor:row-resize}
+.bottom{display:grid;grid-template-rows:34px 1fr;min-height:0;background:var(--panel)}
+.bottom .tabs{background:var(--panel)}
+.bottom .tabs button{flex:none;padding:7px 14px}
+.out{margin:0;padding:10px 14px;overflow:auto;font:13px/1.55 var(--mono);white-space:pre-wrap;word-break:break-word}
+.out .err{color:#ff8a98}.out .ok{color:var(--green)}.out .meta{color:var(--muted)}.out .trace{color:#7fc8d6}.out .var{color:var(--yellow)}
+.input-box{display:none;padding:10px 14px;gap:10px;flex-direction:column;min-height:0}
+.input-box textarea{flex:1;background:var(--code-bg);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:8px;font:13px var(--mono);resize:none}
+.input-box p{margin:0;color:var(--muted);font-size:12.5px}
+footer{display:flex;align-items:center;gap:16px;padding:0 12px;background:var(--panel);border-top:1px solid var(--line);color:var(--muted);font-size:12px}
+footer .ok{color:var(--green)}footer .bad{color:var(--red)}
+.ac{position:absolute;z-index:5;background:var(--panel2);border:1px solid var(--line);border-radius:8px;min-width:240px;max-width:420px;
+  box-shadow:0 8px 24px rgba(0,0,0,.45);display:none;overflow:hidden}
+.ac div{padding:5px 10px;font:12.5px var(--mono);display:flex;gap:10px;justify-content:space-between;cursor:pointer}
+.ac div span{color:var(--muted);font-family:-apple-system,sans-serif;font-size:11.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ac div.on{background:var(--sel)}
+.welcome{color:var(--muted)}
+.modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;place-items:center;z-index:10}
+.modal{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px;width:360px}
+.modal input{width:100%;padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:var(--code-bg);color:var(--text);margin:10px 0}
+.hide-lg{display:none}
+@media (max-width:760px){.hide-lg{display:inline-block}.layout{grid-template-columns:0 1fr}.side-open .layout{grid-template-columns:220px 1fr}.hide-sm{display:none}}
 </style>
 </head>
 <body>
-  <main>
-    <h1>BE Playground has moved</h1>
-    <p>The new BE 4 playground is at
-      <a href="https://banglish-be-playground.onrender.com/">banglish-be-playground.onrender.com</a></p>
-  </main>
+<header>
+  <button class="btn hide-lg" id="sideBtn" title="Files, lessons and words">&#9776;</button>
+  <div class="logo"><b>BE</b> <span id="brand">Studio</span> <i>&#9679;</i></div>
+  <div class="file-name" id="fileName"></div>
+  <div class="spacer"></div>
+  <select class="btn" id="examples" style="display:none"></select>
+  <button class="btn" id="shareBtn" style="display:none" title="Copy a link to this code">Share</button>
+  <button class="btn hide-sm" id="newBtn" title="New file">New</button>
+  <button class="btn hide-sm" id="saveBtn" title="Save (Cmd+S)">Save</button>
+  <button class="btn" id="checkBtn" style="display:none" title="Check this lesson">Check lesson</button>
+  <button class="btn" id="stepBtn" title="Run one line at a time and see the variables">Step</button>
+  <button class="btn primary" id="runBtn" title="Run (Cmd+Enter)">&#9654; Run</button>
+</header>
+
+<div class="layout" id="layout">
+  <aside>
+    <div class="tabs" id="sideTabs">
+      <button data-tab="files" class="on">Files</button>
+      <button data-tab="lessons">Lessons</button>
+      <button data-tab="words">Words</button>
+    </div>
+    <div class="side-body" id="sideBody"></div>
+    <div class="side-actions" id="sideActions">
+      <button class="btn" id="newFileBtn">+ File</button>
+      <button class="btn" id="newFolderBtn">+ Folder</button>
+      <button class="btn" id="refreshBtn">Refresh</button>
+    </div>
+  </aside>
+
+  <section class="main" id="main">
+    <div class="lesson-bar" id="lessonBar"></div>
+    <div class="editor">
+      <div class="gutter" id="gutter"></div>
+      <div class="code-wrap">
+        <pre id="hl" aria-hidden="true"></pre>
+        <textarea id="code" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off"
+          aria-label="BE code editor"></textarea>
+        <div class="ac" id="ac"></div>
+      </div>
+      <div class="err-bar" id="errBar"></div>
+    </div>
+    <div class="splitter" id="splitter"></div>
+    <div class="bottom">
+      <div class="tabs" id="bottomTabs">
+        <button data-tab="output" class="on">Output</button>
+        <button data-tab="input">Input for jiggesh</button>
+        <button data-tab="problems">Problems <span id="probCount"></span></button>
+      </div>
+      <div style="min-height:0;display:grid">
+        <pre class="out" id="output"></pre>
+        <div class="input-box" id="inputBox">
+          <p>If your program asks questions with <code>jiggesh</code>, write the answers here, one per line.</p>
+          <textarea id="inputText" placeholder="Rina&#10;2005"></textarea>
+        </div>
+        <pre class="out" id="problems" style="display:none"></pre>
+      </div>
+    </div>
+  </section>
+</div>
+
+<footer>
+  <span id="status">Ready</span>
+  <span class="spacer"></span>
+  <span id="cursorPos">Line 1, Col 1</span>
+  <span id="versionInfo"></span>
+</footer>
+
+<div class="modal-bg" id="modalBg">
+  <div class="modal">
+    <div id="modalTitle">New file</div>
+    <input id="modalInput" placeholder="my_program.be">
+    <div style="display:flex;gap:8px;justify-content:flex-end">
+      <button class="btn" id="modalCancel">Cancel</button>
+      <button class="btn primary" id="modalOk">Create</button>
+    </div>
+  </div>
+</div>
+
+<script>
+"use strict";
+const CFG = window.BE || {mode: "playground", token: "", version: ""};
+const PLAY = CFG.mode === "playground";
+const $ = (id) => document.getElementById(id);
+const code = $("code"), hl = $("hl"), gutter = $("gutter");
+let WORDS = {keywords: {}, builtins: {}, methods: {}};
+let current = null;          // open file path (studio)
+let saved = "";              // text when last saved
+let errorInfo = null;        // {line, col, message, ...}
+let lessons = [];
+let currentLesson = null;
+
+// ------------------------------------------------------------------ helpers
+const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+
+async function api(path, body) {
+  const opts = body === undefined ? {} : {
+    method: "POST", body: JSON.stringify(body),
+    headers: {"Content-Type": "application/json", "X-BE-Token": CFG.token}
+  };
+  const res = await fetch(path, opts);
+  const data = await res.json().catch(() => ({error: "Bad answer from server"}));
+  if (!res.ok && data.error && typeof data.error === "string") throw new Error(data.error);
+  return data;
+}
+
+function setStatus(text, cls) {
+  const s = $("status");
+  s.textContent = text;
+  s.className = cls || "";
+}
+
+// --------------------------------------------------------------- highlighter
+const KW_CONTROL = new Set(["jodi","tahole","nahole","jotokkhon","ghuro","bar","theke","porjonto","dhap",
+  "protiti","thamo","agao","ferot","chesta","chhuro","anao","ebong","othoba","na","moddhe"]);
+const KW_DECL = new Set(["dhoro","kaj","shreni"]);
+const KW_CONST = new Set(["sotti","mittha","kichuna"]);
+const KW_VAR = new Set(["ei","upor"]);
+
+function hlLine(line) {
+  let out = "", i = 0, prevWord = "";
+  while (i < line.length) {
+    const ch = line[i];
+    if (ch === "#") { out += '<span class="t-c">' + esc(line.slice(i)) + "</span>"; break; }
+    if (ch === '"' || ch === "'") {
+      let j = i + 1, buf = esc(ch);
+      let html = "";
+      while (j < line.length && line[j] !== ch) {
+        if (line[j] === "\\" && j + 1 < line.length) { buf += esc(line.substr(j, 2)); j += 2; continue; }
+        if (line[j] === "{") {
+          let depth = 1, k = j + 1;
+          while (k < line.length && depth) { if (line[k] === "{") depth++; else if (line[k] === "}") depth--; if (depth) k++; }
+          html += '<span class="t-s">' + buf + "</span>" + '<span class="t-ib">{</span><span class="t-i">' +
+                  hlLine(line.slice(j + 1, k)) + "</span>" + (k < line.length ? '<span class="t-ib">}</span>' : "");
+          buf = ""; j = k + 1; continue;
+        }
+        buf += esc(line[j]); j++;
+      }
+      if (j < line.length) buf += esc(ch);
+      out += html + '<span class="t-s">' + buf + "</span>";
+      i = j + 1; prevWord = ""; continue;
+    }
+    if (/[0-9]/.test(ch)) {
+      const m = line.slice(i).match(/^\d+(\.\d+)?/);
+      out += '<span class="t-n">' + m[0] + "</span>"; i += m[0].length; continue;
+    }
+    if (/[A-Za-z_ঀ-৿]/.test(ch)) {
+      const m = line.slice(i).match(/^[A-Za-z_ঀ-৿][A-Za-z0-9_ঀ-৿]*/);
+      const w = m[0];
+      const isCall = /^\s*\(/.test(line.slice(i + w.length));
+      let cls = "";
+      if (w === "dekhao") cls = "t-p";
+      else if (KW_CONTROL.has(w)) cls = "t-k";
+      else if (KW_DECL.has(w)) cls = "t-d";
+      else if (KW_CONST.has(w)) cls = "t-n";
+      else if (KW_VAR.has(w)) cls = "t-v";
+      else if (prevWord === "kaj" || prevWord === "shreni") cls = "t-f";
+      else if (isCall && WORDS.builtins[w]) cls = "t-b";
+      else if (isCall) cls = "t-f";
+      out += cls ? '<span class="' + cls + '">' + w + "</span>" : esc(w);
+      prevWord = w; i += w.length; continue;
+    }
+    if ("=<>+-*/%!".includes(ch)) { out += '<span class="t-o">' + esc(ch) + "</span>"; i++; continue; }
+    if (ch !== " ") prevWord = "";
+    out += esc(ch); i++;
+  }
+  return out;
+}
+
+function render() {
+  const lines = code.value.split("\n");
+  const errLine = errorInfo && errorInfo.line;
+  hl.innerHTML = lines.map((l, n) => {
+    const h = hlLine(l) || " ";
+    return (n + 1 === errLine) ? '<span class="eline">' + h + "</span>" : h;
+  }).join("\n") + "\n";
+  let g = "";
+  for (let n = 1; n <= lines.length; n++) g += (n === errLine ? '<div class="err">' : "<div>") + n + "</div>";
+  gutter.innerHTML = g;
+  syncScroll();
+  updateTitle();
+}
+
+function syncScroll() {
+  hl.scrollTop = code.scrollTop; hl.scrollLeft = code.scrollLeft;
+  gutter.scrollTop = code.scrollTop;
+}
+
+// ----------------------------------------------------------------- errors
+function showError(err) {
+  errorInfo = err && err.line ? err : null;
+  const bar = $("errBar");
+  if (err) {
+    bar.innerHTML = "<b>" + esc(err.kind || "Error") + (err.line ? " (line " + err.line + ")" : "") + ":</b> " +
+      esc(err.message || "") + (err.hint ? " &nbsp;Did you mean: <b>" + esc(err.hint) + "</b>" : "") +
+      (err.fix ? " &nbsp;Try: <code>" + esc(err.fix.split("\n")[0]) + "</code>" : "");
+    bar.classList.add("show");
+    document.querySelector(".editor").classList.add("has-err");
+    $("problems").innerHTML = '<span class="err">' + esc(err.text || err.message) + "</span>";
+    $("probCount").textContent = "(1)";
+  } else {
+    bar.classList.remove("show");
+    document.querySelector(".editor").classList.remove("has-err");
+    $("problems").innerHTML = '<span class="meta">No problems found.</span>';
+    $("probCount").textContent = "";
+  }
+  render();
+}
+
+let checkTimer = null;
+function scheduleCheck() {
+  clearTimeout(checkTimer);
+  checkTimer = setTimeout(async () => {
+    try {
+      const r = await api("/api/check", {code: code.value});
+      // while typing, only show syntax errors; runtime errors stay until next run
+      if (r.error || (errorInfo && errorInfo.kind === "Syntax error")) showError(r.error);
+      setStatus(r.error ? "Problem on line " + r.error.line : "No syntax problems", r.error ? "bad" : "ok");
+    } catch (e) { /* offline */ }
+  }, 450);
+}
+
+// ------------------------------------------------------------------ running
+async function run(step) {
+  showBottom("output");
+  const out = $("output");
+  out.innerHTML = '<span class="meta">' + (step ? "Stepping" : "Running") + "...</span>";
+  $("runBtn").disabled = $("stepBtn").disabled = true;
+  setStatus(step ? "Stepping..." : "Running...");
+  if (!PLAY && current && code.value !== saved) await save(true);
+  try {
+    const r = await api("/api/run", {code: code.value, input: $("inputText").value, step, path: current});
+    let html = "";
+    for (const line of (r.output || "").split("\n")) {
+      if (step && /^\s*-> line \d+/.test(line)) html += '<span class="trace">' + esc(line) + "</span>\n";
+      else if (step && /^\s{3,}(\(next round|kaj )/.test(line)) html += '<span class="meta">' + esc(line) + "</span>\n";
+      else if (step && /^\s{3,}[A-Za-z_][\w]* = /.test(line)) html += '<span class="var">' + esc(line) + "</span>\n";
+      else html += esc(line) + "\n";
+    }
+    html = html.replace(/\n$/, "");
+    if (r.error) {
+      html += (html ? "\n" : "") + '<span class="err">' + esc(r.error.text || r.error.message) + "</span>";
+      if (/jiggesh\(\) asked for input/.test(r.error.message || "")) {
+        html += '\n<span class="meta">Tip: write the answers in the "Input for jiggesh" tab.</span>';
+      }
+      showError(r.error);
+      setStatus("Stopped with an error", "bad");
+    } else {
+      showError(null);
+      html += (html ? "\n" : "") + '<span class="ok">Done.</span>';
+      setStatus("Finished", "ok");
+    }
+    out.innerHTML = html;
+  } catch (e) {
+    out.innerHTML = '<span class="err">' + esc(e.message) + "</span>";
+  } finally {
+    $("runBtn").disabled = $("stepBtn").disabled = false;
+  }
+}
+
+// ------------------------------------------------------------- files (studio)
+let openDirs = new Set(JSON.parse(localStorage.getItem("be-open-dirs") || '["examples","learn"]'));
+async function loadTree() {
+  const r = await api("/api/tree");
+  const body = $("sideBody");
+  body.innerHTML = "";
+  const head = document.createElement("div");
+  head.className = "group-title"; head.textContent = r.root;
+  body.appendChild(head);
+  if (current) {   // always show the folders of the open file
+    const parts = current.split("/");
+    for (let i = 1; i < parts.length; i++) openDirs.add(parts.slice(0, i).join("/"));
+  }
+  for (const it of r.items) {
+    const parts = it.path.split("/");
+    let hidden = false;
+    for (let i = 1; i < parts.length; i++) if (!openDirs.has(parts.slice(0, i).join("/"))) { hidden = true; break; }
+    if (hidden) continue;
+    const el = document.createElement("div");
+    el.className = "tree-item" + (it.dir ? " dir" : "") + (it.path === current ? " on" : "");
+    el.style.paddingLeft = (10 + (parts.length - 1) * 14) + "px";
+    const name = parts[parts.length - 1];
+    el.innerHTML = '<span class="ic">' + (it.dir ? (openDirs.has(it.path) ? "&#9662;" : "&#9656;") :
+                   (name.endsWith(".be") ? "&#9679;" : "&#9675;")) + "</span>" + esc(name);
+    el.title = it.path;
+    el.onclick = it.dir ? () => {
+      openDirs.has(it.path) ? openDirs.delete(it.path) : openDirs.add(it.path);
+      localStorage.setItem("be-open-dirs", JSON.stringify([...openDirs]));
+      loadTree();
+    } : () => openFile(it.path);
+    body.appendChild(el);
+  }
+}
+
+async function openFile(path) {
+  if (current && code.value !== saved && !confirm("You have unsaved changes. Open another file anyway?")) return;
+  const r = await api("/api/file?path=" + encodeURIComponent(path));
+  current = path; saved = r.content; code.value = r.content;
+  errorInfo = null; showError(null);
+  localStorage.setItem("be-last-file", path);
+  const m = path.match(/^learn\/(\d\d)-/);
+  currentLesson = m ? parseInt(m[1], 10) : null;
+  $("checkBtn").style.display = currentLesson ? "" : "none";
+  showLessonBar(currentLesson);
+  if (sideTab === "files") loadTree();
+  code.focus();
+  scheduleCheck();
+}
+
+async function save(quiet) {
+  if (PLAY || !current) return;
+  await api("/api/file", {path: current, content: code.value});
+  saved = code.value; updateTitle();
+  if (!quiet) setStatus("Saved " + current, "ok");
+}
+
+function updateTitle() {
+  if (PLAY) { $("fileName").textContent = "playground.be"; return; }
+  $("fileName").innerHTML = current ? esc(current) + (code.value !== saved ? ' <span class="dirty">&#9679; not saved</span>' : "")
+                                    : '<span class="welcome">Open a file on the left</span>';
+}
+
+// ----------------------------------------------------------------- lessons
+async function loadLessons() {
+  const r = await api("/api/lessons");
+  lessons = r.lessons;
+  const body = $("sideBody");
+  const done = lessons.filter(l => l.done).length;
+  body.innerHTML = '<div class="group-title">' + done + " of " + lessons.length + " done</div>";
+  for (const l of lessons) {
+    const el = document.createElement("div");
+    el.className = "lesson" + (l.done ? " done" : "") + (l.num === currentLesson ? " on" : "");
+    el.innerHTML = '<span class="mark">' + (l.done ? "&#10003;" : l.num) + "</span><span>" + esc(l.title) + "</span>";
+    el.onclick = () => { if (l.inside) openFile(l.exercise); };
+    body.appendChild(el);
+  }
+}
+
+function mdToHtml(md) {
+  const out = []; let inCode = false, para = [];
+  const inline = (t) => esc(t).replace(/`([^`]+)`/g, "<code>$1</code>").replace(/\*\*([^*]+)\*\*/g, "<b>$1</b>");
+  const flush = () => { if (para.length) { out.push("<p>" + inline(para.join(" ")) + "</p>"); para = []; } };
+  for (const line of md.split("\n")) {
+    if (line.startsWith("```")) { flush(); out.push(inCode ? "</code></pre>" : "<pre><code>"); inCode = !inCode; continue; }
+    if (inCode) { out.push(esc(line) + "\n"); continue; }
+    if (/^#{1,4} /.test(line)) { flush(); const n = line.indexOf(" "); out.push("<h" + (n + 1) + ">" + inline(line.slice(n + 1)) + "</h" + (n + 1) + ">"); continue; }
+    if (/^\s*[-*] /.test(line)) { flush(); out.push("<div>&bull; " + inline(line.replace(/^\s*[-*] /, "")) + "</div>"); continue; }
+    if (/^ {4}/.test(line)) { flush(); out.push("<pre><code>" + esc(line.slice(4)) + "</code></pre>"); continue; }
+    if (!line.trim()) { flush(); continue; }
+    para.push(line.trim());
+  }
+  flush();
+  return out.join("").replace(/<\/code><\/pre><pre><code>/g, "\n");
+}
+
+async function showLessonBar(num) {
+  const bar = $("lessonBar");
+  if (!num) { bar.classList.remove("show"); return; }
+  if (!lessons.length) { try { lessons = (await api("/api/lessons")).lessons; } catch (e) {} }
+  const l = lessons.find(x => x.num === num);
+  if (!l) { bar.classList.remove("show"); return; }
+  bar.innerHTML = '<button class="btn close" onclick="document.getElementById(\'lessonBar\').classList.remove(\'show\')">Hide</button>' +
+                  mdToHtml(l.readme.replace(/## Check your answer[\s\S]*$/, "")) +
+                  '<p class="welcome">Write your code below, then press <b>Check lesson</b>.</p>';
+  bar.classList.add("show");
+}
+
+async function checkLesson() {
+  if (!currentLesson) return;
+  await save(true);
+  showBottom("output");
+  $("output").innerHTML = '<span class="meta">Checking...</span>';
+  const r = await api("/api/check-lesson", {num: currentLesson});
+  $("output").innerHTML = r.text.split("\n").map(l =>
+    /^Correct!/.test(l) ? '<span class="ok">' + esc(l) + "</span>" :
+    /^(Not yet\.|.* error \(line)/.test(l) ? '<span class="err">' + esc(l) + "</span>" : esc(l)).join("\n");
+  setStatus(r.ok ? "Lesson " + currentLesson + " done!" : "Not yet - see Output", r.ok ? "ok" : "bad");
+  lessons = (await api("/api/lessons")).lessons;
+  if (sideTab === "lessons") loadLessons();
+}
+
+// ------------------------------------------------------------------- words
+function loadWords(filter) {
+  const body = $("sideBody");
+  const f = (filter || "").toLowerCase();
+  let html = '<input class="word-search" id="wordSearch" placeholder="Search: dekhao, print, list..." value="' + esc(filter || "") + '">';
+  const group = (title, obj, fmt) => {
+    const rows = Object.entries(obj).filter(([w, d]) => !f || w.includes(f) ||
+      JSON.stringify(d).toLowerCase().includes(f));
+    if (!rows.length) return;
+    html += '<div class="group-title">' + title + "</div>";
+    for (const [w, d] of rows) html += '<div class="word" data-ex="' + esc(d.example) + '"><b>' + esc(w) + "</b> " + esc(fmt(d)) + "<code>" + esc(d.example) + "</code></div>";
+  };
+  group("Keywords", WORDS.keywords, d => d.meaning);
+  group("Built-in functions", WORDS.builtins, d => "(" + d.english + ") " + d.meaning);
+  group("Methods", WORDS.methods, d => "(" + d.owner + ") " + d.meaning);
+  body.innerHTML = html;
+  const s = $("wordSearch");
+  s.oninput = () => { const v = s.value; loadWords(v); const n = $("wordSearch"); n.focus(); n.setSelectionRange(v.length, v.length); };
+  body.querySelectorAll(".word").forEach(el => el.onclick = () => insertText(el.dataset.ex));
+}
+
+// --------------------------------------------------------------- side tabs
+let sideTab = PLAY ? "words" : "files";
+function showSide(tab) {
+  sideTab = tab;
+  document.querySelectorAll("#sideTabs button").forEach(b => b.classList.toggle("on", b.dataset.tab === tab));
+  $("sideActions").style.display = tab === "files" && !PLAY ? "" : "none";
+  if (tab === "files") loadTree(); else if (tab === "lessons") loadLessons(); else loadWords("");
+}
+document.querySelectorAll("#sideTabs button").forEach(b => b.onclick = () => showSide(b.dataset.tab));
+
+function showBottom(tab) {
+  document.querySelectorAll("#bottomTabs button").forEach(b => b.classList.toggle("on", b.dataset.tab === tab));
+  $("output").style.display = tab === "output" ? "" : "none";
+  $("inputBox").style.display = tab === "input" ? "flex" : "none";
+  $("problems").style.display = tab === "problems" ? "" : "none";
+}
+document.querySelectorAll("#bottomTabs button").forEach(b => b.onclick = () => showBottom(b.dataset.tab));
+
+// ------------------------------------------------------------ editing help
+function insertText(text) {
+  const s = code.selectionStart, e = code.selectionEnd;
+  code.setRangeText(text, s, e, "end");
+  code.focus(); onEdit();
+}
+
+function lineStart(pos) { return code.value.lastIndexOf("\n", pos - 1) + 1; }
+
+code.addEventListener("keydown", (ev) => {
+  const mod = ev.metaKey || ev.ctrlKey;
+  if (acVisible()) {
+    if (ev.key === "ArrowDown" || ev.key === "ArrowUp") { ev.preventDefault(); acMove(ev.key === "ArrowDown" ? 1 : -1); return; }
+    if (ev.key === "Enter" || ev.key === "Tab") { ev.preventDefault(); acAccept(); return; }
+    if (ev.key === "Escape") { acHide(); return; }
+  }
+  if (mod && ev.key === "Enter") { ev.preventDefault(); run(false); return; }
+  if (mod && (ev.key === "s" || ev.key === "S")) { ev.preventDefault(); save(); return; }
+  if (ev.key === "Tab") {
+    ev.preventDefault();
+    const s = code.selectionStart, e = code.selectionEnd;
+    if (s !== e && code.value.slice(s, e).includes("\n")) {
+      const ls = lineStart(s), block = code.value.slice(ls, e);
+      const changed = ev.shiftKey ? block.replace(/^ {1,4}/gm, "") : block.replace(/^/gm, "    ");
+      code.setRangeText(changed, ls, e, "select");
+    } else if (ev.shiftKey) {
+      const ls = lineStart(s); const m = code.value.slice(ls).match(/^ {1,4}/);
+      if (m) code.setRangeText("", ls, ls + m[0].length, "end");
+    } else code.setRangeText("    ", s, e, "end");
+    onEdit(); return;
+  }
+  if (ev.key === "Enter") {
+    ev.preventDefault();
+    const s = code.selectionStart, ls = lineStart(s);
+    const before = code.value.slice(ls, s);
+    let indent = before.match(/^\s*/)[0];
+    const after = code.value.slice(s, code.selectionEnd === s ? s + 1 : s);
+    if (/\{\s*$/.test(before)) {
+      if (after === "}") {
+        code.setRangeText("\n" + indent + "    \n" + indent, s, code.selectionEnd, "end");
+        code.selectionStart = code.selectionEnd = s + 1 + indent.length + 4; onEdit(); return;
+      }
+      indent += "    ";
+    }
+    code.setRangeText("\n" + indent, s, code.selectionEnd, "end"); onEdit(); return;
+  }
+  if (ev.key === "}") {
+    const s = code.selectionStart, ls = lineStart(s);
+    if (/^\s+$/.test(code.value.slice(ls, s)) && s - ls >= 4) {
+      ev.preventDefault(); code.setRangeText("}", s - 4, code.selectionEnd, "end"); onEdit(); return;
+    }
+  }
+  const pairs = {"(": ")", "[": "]", "{": "}", '"': '"'};
+  if (pairs[ev.key] && code.selectionStart === code.selectionEnd) {
+    const s = code.selectionStart, next = code.value[s] || "";
+    if (ev.key === '"' && next === '"') { ev.preventDefault(); code.selectionStart = code.selectionEnd = s + 1; return; }
+    if (!next || /[\s)\]}]/.test(next)) {
+      ev.preventDefault(); code.setRangeText(ev.key + pairs[ev.key], s, s, "start");
+      code.selectionStart = code.selectionEnd = s + 1; onEdit(); return;
+    }
+  }
+  if ([")", "]"].includes(ev.key) && code.value[code.selectionStart] === ev.key) {
+    ev.preventDefault(); code.selectionStart = code.selectionEnd = code.selectionStart + 1; return;
+  }
+});
+
+function onEdit() {
+  render(); scheduleCheck(); acUpdate();
+  if (PLAY) localStorage.setItem("be-playground-code", code.value);
+}
+code.addEventListener("input", onEdit);
+code.addEventListener("scroll", syncScroll);
+code.addEventListener("click", () => { acHide(); updateCursor(); });
+code.addEventListener("keyup", updateCursor);
+
+function updateCursor() {
+  const s = code.selectionStart, before = code.value.slice(0, s);
+  const line = before.split("\n").length, col = s - before.lastIndexOf("\n");
+  $("cursorPos").textContent = "Line " + line + ", Col " + col;
+}
+
+// ------------------------------------------------------------ autocomplete
+const ac = $("ac");
+let acItems = [], acIndex = 0, acStart = 0;
+const SNIPPETS = {
+  "jodi": "jodi x > 5 {\n    \n}", "ghuro": "ghuro i = 1 theke 10 {\n    \n}", "protiti": "protiti item list theke {\n    \n}",
+  "jotokkhon": "jotokkhon x < 10 {\n    \n}", "kaj": "kaj naam(input) {\n    ferot input\n}",
+  "shreni": "shreni Naam {\n    kaj shuru(naam) {\n        ei.naam = naam\n    }\n}",
+  "chesta": "chesta {\n    \n} nahole bhul {\n    dekhao \"Problem: {bhul}\"\n}"
+};
+function acVisible() { return ac.style.display === "block"; }
+function acHide() { ac.style.display = "none"; }
+function acUpdate() {
+  const s = code.selectionStart;
+  if (s !== code.selectionEnd) return acHide();
+  const before = code.value.slice(0, s);
+  const m = before.match(/[A-Za-z_][A-Za-z0-9_]*$/);
+  const lineText = before.slice(before.lastIndexOf("\n") + 1);
+  if (!m || m[0].length < 2 || (lineText.split('"').length - 1) % 2 === 1 || lineText.includes("#")) return acHide();
+  const word = m[0]; acStart = s - word.length;
+  const seen = new Set(), items = [];
+  const add = (w, info, insert) => { if (w.startsWith(word) && w !== word && !seen.has(w)) { seen.add(w); items.push({w, info, insert: insert || w}); } };
+  for (const [w, d] of Object.entries(WORDS.keywords)) add(w, d.meaning);
+  for (const [w, d] of Object.entries(WORDS.builtins)) add(w, d.english + " - " + d.meaning, w + "(");
+  const afterDot = before.slice(0, acStart).endsWith(".");
+  if (afterDot) for (const [w, d] of Object.entries(WORDS.methods)) add(w, d.meaning, w + "(");
+  for (const n of new Set(code.value.match(/[A-Za-z_][A-Za-z0-9_]*/g) || [])) add(n, "in this file");
+  acItems = items.slice(0, 8); acIndex = 0;
+  if (!acItems.length) return acHide();
+  ac.innerHTML = acItems.map((it, i) => '<div class="' + (i === 0 ? "on" : "") + '" data-i="' + i + '">' + esc(it.w) + "<span>" + esc(it.info) + "</span></div>").join("");
+  ac.querySelectorAll("div").forEach(d => d.onmousedown = (e) => { e.preventDefault(); acIndex = +d.dataset.i; acAccept(); });
+  const line = before.split("\n").length - 1;
+  const col = acStart - (before.lastIndexOf("\n") + 1);
+  ac.style.left = Math.max(8, 16 + col * charWidth() - code.scrollLeft) + "px";
+  ac.style.display = "block";
+  const lineTop = 12 + line * 21 - code.scrollTop;
+  const wrapH = code.clientHeight;
+  const below = lineTop + 23;
+  ac.style.top = (below + ac.offsetHeight > wrapH ? Math.max(0, lineTop - ac.offsetHeight - 2) : below) + "px";
+}
+function acMove(d) {
+  acIndex = (acIndex + d + acItems.length) % acItems.length;
+  ac.querySelectorAll("div").forEach((el, i) => el.classList.toggle("on", i === acIndex));
+}
+function acAccept() {
+  const it = acItems[acIndex]; if (!it) return;
+  const lineBefore = code.value.slice(lineStart(acStart), acStart);
+  const snippet = SNIPPETS[it.w] && /^\s*$/.test(lineBefore) ? SNIPPETS[it.w].replace(/\n/g, "\n" + lineBefore) : null;
+  code.setRangeText(snippet || it.insert, acStart, code.selectionStart, "end");
+  acHide(); render(); scheduleCheck();
+}
+let _cw = 0;
+function charWidth() {
+  if (_cw) return _cw;
+  const span = document.createElement("span");
+  span.style.cssText = "font:13.5px var(--mono);position:absolute;visibility:hidden;white-space:pre";
+  span.textContent = "MMMMMMMMMM"; document.body.appendChild(span);
+  _cw = span.getBoundingClientRect().width / 10; span.remove(); return _cw;
+}
+
+// ------------------------------------------------------------- splitter
+(() => {
+  const sp = $("splitter"), main = $("main");
+  let drag = false;
+  sp.addEventListener("mousedown", () => { drag = true; document.body.style.cursor = "row-resize"; });
+  window.addEventListener("mouseup", () => { drag = false; document.body.style.cursor = ""; });
+  window.addEventListener("mousemove", (e) => {
+    if (!drag) return;
+    const r = main.getBoundingClientRect();
+    main.style.setProperty("--bottom", Math.min(Math.max(r.bottom - e.clientY, 80), r.height - 120) + "px");
+  });
+})();
+
+// --------------------------------------------------------------- buttons
+$("runBtn").onclick = () => run(false);
+$("stepBtn").onclick = () => run(true);
+$("saveBtn").onclick = () => save();
+$("checkBtn").onclick = checkLesson;
+$("sideBtn").onclick = () => document.body.classList.toggle("side-open");
+$("refreshBtn").onclick = loadTree;
+
+function ask(title, placeholder, onOk) {
+  $("modalTitle").textContent = title; $("modalInput").value = ""; $("modalInput").placeholder = placeholder;
+  $("modalBg").style.display = "grid"; $("modalInput").focus();
+  $("modalOk").onclick = () => { const v = $("modalInput").value.trim(); $("modalBg").style.display = "none"; if (v) onOk(v); };
+}
+$("modalCancel").onclick = () => $("modalBg").style.display = "none";
+$("modalInput").addEventListener("keydown", e => { if (e.key === "Enter") $("modalOk").click(); if (e.key === "Escape") $("modalCancel").click(); });
+const newFile = () => ask("New file (inside this project)", "my_program.be", async (name) => {
+  if (!/\.\w+$/.test(name)) name += ".be";
+  try { await api("/api/new", {path: name}); await loadTree(); openFile(name); } catch (e) { alert(e.message); }
+});
+$("newBtn").onclick = newFile; $("newFileBtn").onclick = newFile;
+$("newFolderBtn").onclick = () => ask("New folder", "my_folder", async (name) => {
+  try { await api("/api/new", {path: name, folder: true}); loadTree(); } catch (e) { alert(e.message); }
+});
+window.addEventListener("beforeunload", (e) => { if (!PLAY && current && code.value !== saved) { e.preventDefault(); e.returnValue = ""; } });
+
+// ------------------------------------------------------------- playground
+async function setupPlayground() {
+  $("brand").textContent = "Playground";
+  document.title = "BE Playground";
+  ["newBtn", "saveBtn"].forEach(id => $(id).style.display = "none");
+  document.querySelector('#sideTabs [data-tab="files"]').style.display = "none";
+  document.querySelector('#sideTabs [data-tab="lessons"]').style.display = "none";
+  const sel = $("examples"); sel.style.display = "";
+  $("shareBtn").style.display = "";
+  const r = await api("/api/examples");
+  sel.innerHTML = '<option value="">Examples...</option>' + r.examples.map((e, i) => '<option value="' + i + '">' + esc(e.name) + "</option>").join("");
+  sel.onchange = () => { const e = r.examples[sel.value]; if (e) { code.value = e.code; onEdit(); } sel.value = ""; };
+  $("shareBtn").onclick = async () => {
+    const url = location.origin + location.pathname + "#code=" + btoa(unescape(encodeURIComponent(code.value)));
+    try { await navigator.clipboard.writeText(url); setStatus("Link copied - send it to a friend", "ok"); }
+    catch (e) { prompt("Copy this link:", url); }
+  };
+  let start = localStorage.getItem("be-playground-code");
+  if (location.hash.startsWith("#code=")) {
+    try { start = decodeURIComponent(escape(atob(location.hash.slice(6)))); } catch (e) {}
+  }
+  code.value = start || '# Welcome to the BE Playground!\n# Press Run (or Cmd+Enter).\n\ndhoro naam = "BE"\ndekhao "Assalamu alaikum from {naam}!"\n\nghuro i = 1 theke 3 {\n    dekhao "Line {i}"\n}\n';
+  onEdit();
+}
+
+// ------------------------------------------------------------------ start
+(async function start() {
+  $("versionInfo").textContent = "BE " + CFG.version;
+  try { WORDS = await api("/api/words"); } catch (e) {}
+  if (PLAY) { await setupPlayground(); showSide("words"); }
+  else {
+    showSide("files");
+    const last = localStorage.getItem("be-last-file");
+    try { await openFile(last || "examples/01_hello.be"); }
+    catch (e) { try { await openFile("examples/01_hello.be"); } catch (e2) { code.value = ""; render(); } }
+  }
+  showError(null);
+  $("output").innerHTML = '<span class="meta">Press Run (Cmd+Enter) to run your code. Step runs it one line at a time.</span>';
+})();
+</script>
 </body>
 </html>

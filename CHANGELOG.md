@@ -1,5 +1,14 @@
 # Changelog
 
+## Unreleased
+
+**Playground**
+- The online playground now runs BE inside the browser (Pyodide), so it is a static
+  site that is always online, with no wake-up wait: https://banglish-be.onrender.com
+- `tools/build_playground.py` builds `playground/` from BE Studio, the examples and the engine
+- `be_lang/runner.py`: the run and check code shared by BE Studio, `be playground` and the browser
+- Long output is cut while the program runs, not afterwards, so it can't fill the memory
+
 ## 4.0.0 - 2026-12-05
 
 BE was rebuilt from the ground up to be easier to learn and to become a full ecosystem.

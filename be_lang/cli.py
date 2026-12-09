@@ -237,13 +237,13 @@ def main(argv=None):
         return cmd_check(rest[0] if rest else None, sys.stdout, color)
     if cmd == "_exec":
         import json
-        from .studio import exec_request
+        from .runner import exec_request
         req = json.loads(sys.stdin.read() or "{}")
         sys.stdout.write(json.dumps(_in_big_stack_value(lambda: exec_request(req))))
         return 0
     if cmd == "_diagnose":
         import json
-        from .studio import syntax_check
+        from .runner import syntax_check
         sys.stdout.write(json.dumps({"error": syntax_check(sys.stdin.read())}))
         return 0
     if cmd in ("studio", "playground"):

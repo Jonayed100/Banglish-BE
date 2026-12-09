@@ -22,7 +22,7 @@ BE is a full ecosystem:
 |---|---|---|
 | **BE Language** | the language, its engine, 38 built-in functions, apps and websites | `./be run file.be` |
 | **BE Studio** | a code editor for BE that opens in your browser | `./be studio` |
-| **BE Playground** | the online version anyone can use: **https://banglish-be-playground.onrender.com** | `./be playground` |
+| **BE Playground** | the online version anyone can use: **https://banglish-be.onrender.com** | `./be playground` |
 | **BE Package Hub** | a website to share BE libraries + the `be pkg` command | `./be hub` |
 | **BE for VS Code** | colors, live errors, hover help, Run button | `vscode-be/` |
 | **Lessons** | 14 lessons that check your answers | `./be learn` |
@@ -157,14 +157,24 @@ The hub checks names, owners, versions, sizes and unsafe file paths, and never r
 
 ## Online playground
 
-`./be playground` runs the browser playground on this computer
-(http://localhost:8080). It has examples, a Share button that puts your code in
-the link, and safe limits: no files, no Python, 5 seconds per run, programs run
-in a separate process.
+**https://banglish-be.onrender.com** - write and run BE right in the browser.
+It has examples, a Share button that puts your code in the link, and safe limits:
+no files, no Python, 5 seconds per run.
 
-It is online at **https://banglish-be-playground.onrender.com** (a free Render
-web service, so the first visit after a quiet time takes up to a minute to wake up).
-The old address banglish-be.onrender.com forwards there (`playground/`).
+The playground is a static website (the `playground/` folder). The real BE engine
+runs inside the visitor's browser with [Pyodide](https://pyodide.org) (Python for the
+browser), so there is no server to wake up: it opens instantly at any time and is
+free to host. The first Run downloads Python once (a few seconds); after that the
+browser keeps it.
+
+After changing anything in `be_lang/` or `examples/`, rebuild it:
+
+```
+python tools/build_playground.py
+```
+
+(The tests check that you did.) `./be playground` still runs the same playground on
+this computer with a small server (http://localhost:8080).
 
 ---
 
